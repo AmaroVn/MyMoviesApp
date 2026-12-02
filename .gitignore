@@ -28,3 +28,6 @@ google-services.json
 
 # OS
 .DS_Store
+
+# Superpowers skill session files (contain local session tokens)
+.superpowers/

@@ -1,0 +1,19 @@
+package com.andura.home.domain.usecases
+
+import com.andura.home.domain.repository.HomeRepository
+import com.andura.models.Movie
+import com.andura.network.model.ResponseResult
+import org.koin.core.annotation.Factory
+
+fun interface FetchDiscoverMoviesUseCase {
+    suspend operator fun invoke(): ResponseResult<List<Movie>>
+}
+
+@Factory
+class FetchDiscoverMoviesUseCaseImpl constructor(
+    private val repository: HomeRepository
+): FetchDiscoverMoviesUseCase {
+    override suspend fun invoke(): ResponseResult<List<Movie>> {
+        return repository.fetchBestMovies()
+    }
+}

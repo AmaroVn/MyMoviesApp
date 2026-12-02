@@ -1,0 +1,30 @@
+# Gradle / build output
+.gradle/
+build/
+.kotlin/
+.externalNativeBuild
+.cxx
+/captures
+
+# IDE (user- and machine-specific settings)
+*.iml
+.idea/
+
+# Local config and secrets (contains sdk.dir and tmdb.api.token)
+local.properties
+.env
+*.env
+secrets.properties
+
+# Signing keys and service configs
+*.jks
+*.keystore
+*.p12
+google-services.json
+
+# Build artifacts
+*.apk
+*.aab
+
+# OS
+.DS_Store

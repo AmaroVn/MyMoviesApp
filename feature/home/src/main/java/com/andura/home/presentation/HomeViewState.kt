@@ -1,0 +1,15 @@
+package com.andura.home.presentation
+
+import com.andura.models.Movie
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
+
+sealed interface HomeViewState {
+    data object Loading: HomeViewState
+    data class Content(
+        val upcomingMovies: ImmutableList<Movie> = emptyList<Movie>().toImmutableList(),
+        val bestMovies: ImmutableList<Movie> = emptyList<Movie>().toImmutableList(),
+        val nowPlayingMovies: ImmutableList<Movie> = emptyList<Movie>().toImmutableList(),
+        val discoverMovies: ImmutableList<Movie> = emptyList<Movie>().toImmutableList()
+    ): HomeViewState
+}

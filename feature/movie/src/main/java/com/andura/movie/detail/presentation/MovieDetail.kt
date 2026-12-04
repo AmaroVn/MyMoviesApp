@@ -14,6 +14,7 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -24,6 +25,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
+import com.andura.designsystem.adaptive.LocalInDetailPane
 import com.andura.designsystem.theme.MovieAppTheme
 import com.andura.models.Movie
 import com.andura.models.mock
@@ -51,174 +53,193 @@ fun MovieDetailsScreen(
     onShareClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var isSaved by remember { mutableStateOf(false) }
+    var isSaved by rememberSaveable { mutableStateOf(false) }
     val scrollState = rememberScrollState()
-    LightStatusBarIcons()
+    val inPane = LocalInDetailPane.current
+    // Status bar icon color is window-wide: only force light icons when the detail owns the whole window.
+    if (!inPane) LightStatusBarIcons()
 
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .background(Color.Black)
-    ) {
-        // --- 1. Backdrop Hero Image ---
-        AsyncImage(
-            model = backdropUrl,
-            contentDescription = "Backdrop image for $title",
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(380.dp)
-                .align(Alignment.TopCenter)
-        )
-
-        // --- 2. Floating Top Action Bar (Back & Share) ---
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .statusBarsPadding()
-                .padding(horizontal = 20.dp, vertical = 16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            // Back Button
-            IconButton(
-                onClick = onBackClick,
-                modifier = Modifier
-                    .size(40.dp)
-                    .background(SurfaceWhite, CircleShape)
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back",
-                    tint = DarkText,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
-
-            // Share Button
-            IconButton(
-                onClick = onShareClick,
-                modifier = Modifier
-                    .size(40.dp)
-                    .background(SurfaceWhite, CircleShape)
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Share,
-                    contentDescription = "Share",
-                    tint = DarkText,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
+    Column(modifier = modifier.fillMaxSize()) {
+        if (inPane) {
+            // In the split, a surface strip sits under the status bar so theme-colored icons stay readable.
+            Spacer(
+                Modifier
+                    .fillMaxWidth()
+                    .windowInsetsTopHeight(WindowInsets.statusBars)
+                    .background(MovieAppTheme.colors.surface)
+            )
         }
-
-        // --- 3. Movie Info Overlay Container ---
-        Surface(
-            shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
-            color = SurfaceWhite,
+        Box(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(top = 320.dp)
+                .weight(1f)
+                .fillMaxWidth()
+                .then(if (inPane) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier)
+                .background(Color.Black)
         ) {
-            Column(
+            // --- 1. Backdrop Hero Image ---
+            AsyncImage(
+                model = backdropUrl,
+                contentDescription = "Backdrop image for $title",
+                contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(scrollState)
-                    .padding(24.dp)
+                    .fillMaxWidth()
+                    .height(380.dp)
+                    .align(Alignment.TopCenter)
+            )
+
+            // --- 2. Floating Top Action Bar (Back & Share) ---
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+                    .padding(horizontal = 20.dp, vertical = 16.dp),
+                // Share stays on the right when the back button is hidden in the split.
+                horizontalArrangement = if (inPane) Arrangement.End else Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                // Drag Handle Indicator
-                Box(
-                    modifier = Modifier
-                        .width(36.dp)
-                        .height(4.dp)
-                        .clip(RoundedCornerShape(2.dp))
-                        .background(Color(0xFFE0E0E0))
-                        .align(Alignment.CenterHorizontally)
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                // Title and Save Button Header Row
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = title,
-                        fontSize = 26.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = DarkText,
-                        modifier = Modifier.weight(1f)
-                    )
-
-                    // Save / Bookmark Icon Button
+                // Back Button: only when the detail fills the screen. In the split the list stays
+                // visible, and system back still closes the detail.
+                if (!inPane) {
                     IconButton(
-                        onClick = { isSaved = !isSaved },
+                        onClick = onBackClick,
                         modifier = Modifier
-                            .size(44.dp)
-                            .background(Color(0xFFF6F6F8), CircleShape)
+                            .size(40.dp)
+                            .background(SurfaceWhite, CircleShape)
                     ) {
                         Icon(
-                            imageVector = if (isSaved) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                            contentDescription = if (isSaved) "Unsave Movie" else "Save Movie",
-                            tint = if (isSaved) AccentPink else DarkText,
-                            modifier = Modifier.size(22.dp)
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Back",
+                            tint = DarkText,
+                            modifier = Modifier.size(20.dp)
                         )
                     }
                 }
 
-                Spacer(modifier = Modifier.height(8.dp))
-
-                // Metadata Row: Rating, Year, Duration
-                Row(
-                    verticalAlignment = Alignment.CenterVertically
+                // Share Button
+                IconButton(
+                    onClick = onShareClick,
+                    modifier = Modifier
+                        .size(40.dp)
+                        .background(SurfaceWhite, CircleShape)
                 ) {
-                    Text(
-                        text = "Rating ",
-                        fontSize = 14.sp,
-                        color = MutedText
+                    Icon(
+                        imageVector = Icons.Default.Share,
+                        contentDescription = "Share",
+                        tint = DarkText,
+                        modifier = Modifier.size(20.dp)
                     )
+                }
+            }
+
+            // --- 3. Movie Info Overlay Container ---
+            Surface(
+                shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
+                color = SurfaceWhite,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(top = 320.dp)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(scrollState)
+                        .padding(24.dp)
+                ) {
+                    // Drag Handle Indicator
+                    Box(
+                        modifier = Modifier
+                            .width(36.dp)
+                            .height(4.dp)
+                            .clip(RoundedCornerShape(2.dp))
+                            .background(Color(0xFFE0E0E0))
+                            .align(Alignment.CenterHorizontally)
+                    )
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    // Title and Save Button Header Row
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = title,
+                            fontSize = 26.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = DarkText,
+                            modifier = Modifier.weight(1f)
+                        )
+
+                        // Save / Bookmark Icon Button
+                        IconButton(
+                            onClick = { isSaved = !isSaved },
+                            modifier = Modifier
+                                .size(44.dp)
+                                .background(Color(0xFFF6F6F8), CircleShape)
+                        ) {
+                            Icon(
+                                imageVector = if (isSaved) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                                contentDescription = if (isSaved) "Unsave Movie" else "Save Movie",
+                                tint = if (isSaved) AccentPink else DarkText,
+                                modifier = Modifier.size(22.dp)
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    // Metadata Row: Rating, Year, Duration
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Rating ",
+                            fontSize = 14.sp,
+                            color = MutedText
+                        )
+                        Text(
+                            text = rating,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = DarkText
+                        )
+                        Spacer(modifier = Modifier.width(2.dp))
+                        Icon(
+                            imageVector = Icons.Default.Star,
+                            contentDescription = null,
+                            tint = DarkText,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Text(
+                            text = "  •  $year  •  $duration",
+                            fontSize = 14.sp,
+                            color = MutedText
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(24.dp))
+
+                    // Synopsis Header
                     Text(
-                        text = rating,
-                        fontSize = 14.sp,
+                        text = "Synopsis",
+                        fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
                         color = DarkText
                     )
-                    Spacer(modifier = Modifier.width(2.dp))
-                    Icon(
-                        imageVector = Icons.Default.Star,
-                        contentDescription = null,
-                        tint = DarkText,
-                        modifier = Modifier.size(14.dp)
-                    )
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    // Synopsis Body Text
                     Text(
-                        text = "  •  $year  •  $duration",
+                        text = synopsis,
                         fontSize = 14.sp,
-                        color = MutedText
+                        lineHeight = 22.sp,
+                        color = DarkText.copy(alpha = 0.8f)
                     )
+
+                    Spacer(modifier = Modifier.height(32.dp))
                 }
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                // Synopsis Header
-                Text(
-                    text = "Synopsis",
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = DarkText
-                )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                // Synopsis Body Text
-                Text(
-                    text = synopsis,
-                    fontSize = 14.sp,
-                    lineHeight = 22.sp,
-                    color = DarkText.copy(alpha = 0.8f)
-                )
-
-                Spacer(modifier = Modifier.height(32.dp))
             }
         }
     }

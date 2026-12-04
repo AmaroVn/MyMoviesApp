@@ -93,22 +93,26 @@ fun MovieDetailsScreen(
                     .fillMaxWidth()
                     .statusBarsPadding()
                     .padding(horizontal = 20.dp, vertical = 16.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                // Share stays on the right when the back button is hidden in the split.
+                horizontalArrangement = if (inPane) Arrangement.End else Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Back Button
-                IconButton(
-                    onClick = onBackClick,
-                    modifier = Modifier
-                        .size(40.dp)
-                        .background(SurfaceWhite, CircleShape)
-                ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Back",
-                        tint = DarkText,
-                        modifier = Modifier.size(20.dp)
-                    )
+                // Back Button: only when the detail fills the screen. In the split the list stays
+                // visible, and system back still closes the detail.
+                if (!inPane) {
+                    IconButton(
+                        onClick = onBackClick,
+                        modifier = Modifier
+                            .size(40.dp)
+                            .background(SurfaceWhite, CircleShape)
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Back",
+                            tint = DarkText,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
                 }
 
                 // Share Button

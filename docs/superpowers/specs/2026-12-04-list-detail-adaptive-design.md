@@ -84,7 +84,7 @@ Status bar icon color is a single window-wide setting, so the two panes can't ea
 
 Full screen, the detail screen is unchanged: the backdrop runs under the status bar and light icons are forced.
 
-The detail screen needs to know whether it is full screen or in a pane, for example through a parameter or a CompositionLocal set by the scene *(builder's call: which)*. Its back button stays. In a pane, back pops the detail (goal 4), and that is the existing `popBackStack` behavior.
+The detail screen needs to know whether it is full screen or in a pane, for example through a parameter or a CompositionLocal set by the scene *(builder's call: which)*. **Decision (user, after implementation): the detail's back button is hidden in a pane** and shown only when the detail fills the screen. Share stays on the right. In a pane, system back still pops the detail (goal 4), through the existing `popBackStack` behavior.
 
 ## Verification
 

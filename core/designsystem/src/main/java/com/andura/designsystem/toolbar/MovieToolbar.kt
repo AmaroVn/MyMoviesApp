@@ -96,16 +96,24 @@ fun MovieToolbar(
         val trailing = measurables[2].measure(loose)
         // Reserve the same width on both sides so the title is centered on the whole bar.
         val side = maxOf(leading.width, trailing.width)
-        val titleWidth = (constraints.maxWidth - 2 * side).coerceAtLeast(0)
-        val titlePlaceable = measurables[1].measure(
-            loose.copy(minWidth = titleWidth, maxWidth = titleWidth)
-        )
+        val titlePlaceable = if (constraints.hasBoundedWidth) {
+            val titleWidth = (constraints.maxWidth - 2 * side).coerceAtLeast(0)
+            measurables[1].measure(loose.copy(minWidth = titleWidth, maxWidth = titleWidth))
+        } else {
+            // e.g. inside a horizontal scroll: size to the title instead of the available width.
+            measurables[1].measure(loose)
+        }
+        val width = if (constraints.hasBoundedWidth) {
+            constraints.maxWidth
+        } else {
+            2 * side + titlePlaceable.width
+        }
 
-        layout(constraints.maxWidth, constraints.maxHeight) {
+        layout(width, constraints.maxHeight) {
             fun centerY(height: Int) = (constraints.maxHeight - height) / 2
             leading.placeRelative(0, centerY(leading.height))
             titlePlaceable.placeRelative(side, centerY(titlePlaceable.height))
-            trailing.placeRelative(constraints.maxWidth - trailing.width, centerY(trailing.height))
+            trailing.placeRelative(width - trailing.width, centerY(trailing.height))
         }
     }
 }

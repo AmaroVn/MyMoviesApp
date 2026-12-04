@@ -1,6 +1,9 @@
 package com.andura.designsystem.toolbar
 
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
@@ -173,6 +176,19 @@ class MovieToolbarTest {
 
         val pixel = rule.onNodeWithTag(MovieToolbarTestTag).captureToImage().toPixelMap()[2, 2]
         assertEquals(Color(0xFF0E0E10), pixel)
+    }
+
+    @Test
+    fun worksWithUnboundedWidth() {
+        setToolbar {
+            Box(Modifier.horizontalScroll(rememberScrollState())) {
+                MovieToolbar(title = title, onBackClick = {}, actions = persistentListOf(action("Filter")))
+            }
+        }
+
+        rule.onNodeWithText(title).assertIsDisplayed()
+        assertTrue("title starts after back", titleBounds().left >= bounds("Back").right)
+        assertTrue("title ends before action", titleBounds().right <= bounds("Filter").left)
     }
 
     private fun assertCentered(inner: DpRect, outer: DpRect) {

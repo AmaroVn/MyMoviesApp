@@ -14,9 +14,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.andura.designsystem.loading.shimmer
-import com.andura.designsystem.theme.CardBackground
-import com.andura.designsystem.theme.DarkText
-import com.andura.designsystem.theme.TextPlaceholder
+import com.andura.designsystem.theme.MovieAppTheme
 
 data class SearchMovieUiModel(
     val id: Int,
@@ -43,7 +41,7 @@ fun SearchMovieItem(
     ) {
         Card(
             shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(containerColor = CardBackground),
+            colors = CardDefaults.cardColors(containerColor = MovieAppTheme.colors.background),
             elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
             modifier = Modifier
                 .width(80.dp)
@@ -70,7 +68,7 @@ fun SearchMovieItem(
                 text = movie.title,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
-                color = DarkText,
+                color = MovieAppTheme.colors.text,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -80,7 +78,7 @@ fun SearchMovieItem(
             Text(
                 text = movie.genre,
                 fontSize = 14.sp,
-                color = TextPlaceholder,
+                color = MovieAppTheme.colors.textSecondary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -91,7 +89,7 @@ fun SearchMovieItem(
                 modifier = Modifier.shimmer(20.dp, isLoading),
                 text = movie.releaseDate,
                 fontSize = 14.sp,
-                color = TextPlaceholder,
+                color = MovieAppTheme.colors.textSecondary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )

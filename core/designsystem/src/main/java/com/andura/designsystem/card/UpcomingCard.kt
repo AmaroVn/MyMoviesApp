@@ -81,7 +81,7 @@ fun UpcomingMovieCard(
                     .align(Alignment.TopEnd)
                     .padding(12.dp)
                     .size(36.dp)
-                    .background(Color.White.copy(alpha = 0.8f), CircleShape)
+                    .background(MovieAppTheme.colors.background.copy(alpha = 0.8f), CircleShape)
             ) {
                 Icon(
                     imageVector = Icons.Default.BookmarkBorder,

@@ -86,7 +86,8 @@ fun StartNavigation() {
                     onBackClick = popBackStack,
                     onNavigate = { key ->
                         // In the split, picking another movie swaps the detail instead of stacking it.
-                        if (key is MovieNav.MovieDetail) backStack.openMovieDetail(key) else backStack.add(key)
+                        // Phones keep stacking details exactly as before.
+                        if (key is MovieNav.MovieDetail && listDetailStrategy.isWide) backStack.openMovieDetail(key) else backStack.add(key)
                     }
                 )
             }

@@ -8,7 +8,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.dp
@@ -55,11 +58,28 @@ class ListDetailScene<T : Any>(
             }
         }
     }
+
+    // Scenes must compare by value: NavDisplay animates whenever the scene is not equal to the current one.
+    // The placeholder is left out on purpose; it is a stable composable that never changes per scene.
+    override fun equals(other: Any?): Boolean =
+        other is ListDetailScene<*> &&
+            key == other.key &&
+            previousEntries == other.previousEntries &&
+            listEntry == other.listEntry &&
+            detailEntry == other.detailEntry
+
+    override fun hashCode(): Int {
+        var result = key.hashCode()
+        result = 31 * result + previousEntries.hashCode()
+        result = 31 * result + listEntry.hashCode()
+        result = 31 * result + (detailEntry?.hashCode() ?: 0)
+        return result
+    }
 }
 
 /** Splits list and detail on wide windows; returns null (single pane) otherwise. */
 class ListDetailSceneStrategy<T : Any>(
-    private val isWide: Boolean,
+    val isWide: Boolean,
     private val placeholder: @Composable () -> Unit
 ) : SceneStrategy<T> {
 
@@ -80,6 +100,11 @@ class ListDetailSceneStrategy<T : Any>(
 fun <T : Any> rememberListDetailSceneStrategy(
     placeholder: @Composable () -> Unit
 ): ListDetailSceneStrategy<T> {
-    val isWide = LocalWindowInfo.current.containerDpSize.width >= ExpandedWidth
-    return remember(isWide) { ListDetailSceneStrategy(isWide, placeholder) }
+    val windowInfo = LocalWindowInfo.current
+    // Derived so a resize only recomposes callers when the window crosses the breakpoint.
+    val isWide by remember(windowInfo) {
+        derivedStateOf { windowInfo.containerDpSize.width >= ExpandedWidth }
+    }
+    val currentPlaceholder by rememberUpdatedState(placeholder)
+    return remember(isWide) { ListDetailSceneStrategy(isWide) { currentPlaceholder() } }
 }

@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
+import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
@@ -14,8 +15,13 @@ import com.andura.home.presentation.viewmodel.BestMoviesViewModel
 import com.andura.home.presentation.viewmodel.DiscoverMoviesViewModel
 import com.andura.home.presentation.viewmodel.NowPlayingMoviesViewModel
 import com.andura.home.presentation.viewmodel.UpcomingMoviesViewModel
+import com.andura.movie.detail.presentation.MovieDetailPlaceholder
 import com.andura.movie.detail.presentation.MovieDetailsScreen
 import com.andura.movie.list.presentation.MovieListScreen
+import com.andura.mymoviesapp.presentation.adaptive.detailPane
+import com.andura.mymoviesapp.presentation.adaptive.listPane
+import com.andura.mymoviesapp.presentation.adaptive.openMovieDetail
+import com.andura.mymoviesapp.presentation.adaptive.rememberListDetailSceneStrategy
 import com.andura.navigation.keys.home.HomeNav
 import com.andura.navigation.keys.movie.MovieNav
 import org.koin.androidx.compose.koinViewModel
@@ -42,8 +48,11 @@ fun StartNavigation() {
         }
     }
 
+    val listDetailStrategy = rememberListDetailSceneStrategy<NavKey> { MovieDetailPlaceholder() }
+
     NavDisplay(
         backStack = backStack,
+        sceneStrategies = listOf(listDetailStrategy),
         entryProvider = entryProvider {
             val upcomingViewModel: UpcomingMoviesViewModel = koinViewModel()
             val bestMoviesViewModel: BestMoviesViewModel = koinViewModel()
@@ -58,7 +67,7 @@ fun StartNavigation() {
                     onNavigate = { backStack.add(it) }
                 )
             }
-            entry<MovieNav.MovieDetail> { item ->
+            entry<MovieNav.MovieDetail>(metadata = detailPane()) { item ->
                 MovieDetailsScreen(
                     title = item.title,
                     rating = item.rating,
@@ -70,12 +79,15 @@ fun StartNavigation() {
                     onShareClick = {}
                 )
             }
-            entry<MovieNav.MovieList> { item ->
+            entry<MovieNav.MovieList>(metadata = listPane()) { item ->
                 MovieListScreen(
                     movieListViewModel = koinViewModel(),
                     featureName = item.feature,
                     onBackClick = popBackStack,
-                    onNavigate = { backStack.add(it) }
+                    onNavigate = { key ->
+                        // In the split, picking another movie swaps the detail instead of stacking it.
+                        if (key is MovieNav.MovieDetail) backStack.openMovieDetail(key) else backStack.add(key)
+                    }
                 )
             }
         },

@@ -36,7 +36,10 @@ dependencies {
     implementation(libs.compose.ui)
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.runtime)
+    api(libs.kotlinx.collections)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.ui.test.junit4)
+    debugImplementation(libs.androidx.ui.test.manifest)
 }

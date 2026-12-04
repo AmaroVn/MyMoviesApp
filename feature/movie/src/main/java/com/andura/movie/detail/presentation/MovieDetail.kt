@@ -27,6 +27,11 @@ import coil3.compose.AsyncImage
 import com.andura.designsystem.theme.MovieAppTheme
 import com.andura.models.Movie
 import com.andura.models.mock
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 
 // Design System Colors
 private val DarkText = Color(0xFF111111)
@@ -48,6 +53,7 @@ fun MovieDetailsScreen(
 ) {
     var isSaved by remember { mutableStateOf(false) }
     val scrollState = rememberScrollState()
+    LightStatusBarIcons()
 
     Box(
         modifier = modifier
@@ -234,4 +240,27 @@ fun UpcomingMovieCardPreview() {
             onShareClick = { /* Trigger share intent */ }
         )
     }
+}
+
+/**
+ * The backdrop under the status bar is always dark, so force light status bar icons
+ * while this screen is shown and restore the previous appearance when it leaves.
+ */
+@Composable
+private fun LightStatusBarIcons() {
+    val view = LocalView.current
+    if (view.isInEditMode) return
+    DisposableEffect(view) {
+        val window = view.context.findActivity()?.window ?: return@DisposableEffect onDispose {}
+        val controller = WindowCompat.getInsetsController(window, view)
+        val previous = controller.isAppearanceLightStatusBars
+        controller.isAppearanceLightStatusBars = false
+        onDispose { controller.isAppearanceLightStatusBars = previous }
+    }
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }

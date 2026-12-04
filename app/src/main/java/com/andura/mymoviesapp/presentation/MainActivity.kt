@@ -68,6 +68,7 @@ fun StartNavigation() {
                 MovieListScreen(
                     movieListViewModel = koinViewModel(),
                     featureName = item.feature,
+                    onBackClick = { backStack.removeLastOrNull() },
                     onNavigate = { backStack.add(it) }
                 )
             }

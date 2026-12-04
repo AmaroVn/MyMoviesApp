@@ -9,10 +9,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
+import com.andura.designsystem.toolbar.MovieToolbar
 import com.andura.movie.list.presentation.viewmodel.MovieListViewModel
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -21,6 +23,7 @@ import kotlinx.coroutines.launch
 fun MovieListScreen(
     movieListViewModel: MovieListViewModel,
     featureName: String,
+    onBackClick: () -> Unit,
     onNavigate: (NavKey) -> Unit = {}
 ) {
     ObserverEvents(movieListViewModel, onNavigate)
@@ -33,6 +36,12 @@ fun MovieListScreen(
 
     Scaffold(
         modifier = Modifier,
+        topBar = {
+            MovieToolbar(
+                title = stringResource(featureTitleRes(featureName)),
+                onBackClick = onBackClick
+            )
+        },
         content = { padding ->
             Body(
                 modifier = Modifier.padding(padding),
@@ -103,8 +112,7 @@ fun Body(
             onRefresh = { onRefresh() },
             onMovieClick = { movie ->
                 onMovieClick(movie)
-            },
-            modifier = modifier
+            }
         )
     }
 }

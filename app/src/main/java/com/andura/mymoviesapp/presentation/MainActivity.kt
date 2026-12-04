@@ -3,6 +3,7 @@ package com.andura.mymoviesapp.presentation
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -22,6 +23,7 @@ import org.koin.androidx.compose.koinViewModel
 class MainActivity: ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContent {
             MovieAppTheme {
                 StartNavigation()
@@ -33,6 +35,12 @@ class MainActivity: ComponentActivity() {
 @Composable
 fun StartNavigation() {
     val backStack = rememberNavBackStack(elements = listOf(HomeNav.Home).toTypedArray())
+    // Never pop the root: a quick double tap on a back button would otherwise empty the stack.
+    val popBackStack: () -> Unit = {
+        if (backStack.size > 1) {
+            backStack.removeAt(backStack.lastIndex)
+        }
+    }
 
     NavDisplay(
         backStack = backStack,
@@ -58,9 +66,7 @@ fun StartNavigation() {
                     duration = item.duration,
                     synopsis = item.synopsis,
                     backdropUrl = item.backdropUrl,
-                    onBackClick = {
-                        backStack.removeLastOrNull()
-                    },
+                    onBackClick = popBackStack,
                     onShareClick = {}
                 )
             }
@@ -68,14 +74,11 @@ fun StartNavigation() {
                 MovieListScreen(
                     movieListViewModel = koinViewModel(),
                     featureName = item.feature,
+                    onBackClick = popBackStack,
                     onNavigate = { backStack.add(it) }
                 )
             }
         },
-        onBack = {
-            if (backStack.size > 1) {
-                backStack.removeAt(backStack.lastIndex)
-            }
-        }
+        onBack = popBackStack
     )
 }

@@ -72,7 +72,7 @@ fun BestMovieCard(
                     .padding(8.dp)
                     //.align(Alignment.Top)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color.White.copy(alpha = 0.9f))
+                    .background(MovieAppTheme.colors.background.copy(alpha = 0.9f))
                     .padding(horizontal = 6.dp, vertical = 3.dp)
             ) {
                 Icon(

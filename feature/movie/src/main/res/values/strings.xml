@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="movie_list_title_upcoming">Upcoming movies</string>
+    <string name="movie_list_title_popular">Popular movies</string>
+    <string name="movie_list_title_now_playing">Now playing</string>
+    <string name="movie_list_title_discover">Discover</string>
+</resources>

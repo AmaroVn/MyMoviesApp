@@ -11,9 +11,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation3.runtime.NavKey
 import com.andura.designsystem.theme.MovieAppTheme
+import com.andura.designsystem.toolbar.MovieToolbar
 import com.andura.home.presentation.component.MoviesSection
 import com.andura.home.presentation.component.UpcomingMoviesSection
 import com.andura.home.presentation.viewmodel.BestMoviesViewModel
@@ -47,6 +49,7 @@ fun HomeScreen(
 
     Scaffold(
         modifier = Modifier,
+        topBar = { MovieToolbar(title = appName()) },
         content = { padding ->
             Body(
                 modifier = Modifier.padding(padding),
@@ -290,5 +293,13 @@ internal fun HomePreview() {
             nowPlayingMoviesViewState = content,
             discoverMoviesViewState = content
         )
+    }
+}
+/** The app's launcher label, so the Home title always matches the app name. */
+@Composable
+private fun appName(): String {
+    val context = LocalContext.current
+    return remember(context) {
+        context.applicationInfo.loadLabel(context.packageManager).toString()
     }
 }

@@ -21,6 +21,12 @@ val Suse: FontFamily = FontFamily(
 
 @Immutable
 data class MovieTypography(
+    val title01Style: TextStyle = TextStyle(
+        fontFamily = Suse,
+        fontWeight = FontWeight.Bold,
+        fontSize = MovieDimens().fontSizeL,
+        lineHeight = MovieDimens().lineHeightL
+    ),
     val label01Style: TextStyle = TextStyle(
         fontFamily = Suse,
         fontWeight = FontWeight.Bold,

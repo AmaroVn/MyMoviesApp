@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -12,10 +14,13 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation3.runtime.NavKey
 import com.andura.designsystem.theme.MovieAppTheme
 import com.andura.designsystem.toolbar.MovieToolbar
+import com.andura.designsystem.toolbar.ToolbarAction
+import com.andura.home.R
 import com.andura.home.presentation.component.MoviesSection
 import com.andura.home.presentation.component.UpcomingMoviesSection
 import com.andura.home.presentation.viewmodel.BestMoviesViewModel
@@ -24,6 +29,8 @@ import com.andura.home.presentation.viewmodel.NowPlayingMoviesViewModel
 import com.andura.home.presentation.viewmodel.UpcomingMoviesViewModel
 import com.andura.models.Movie
 import com.andura.models.mock
+import com.andura.navigation.keys.settings.SettingsNav
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -49,7 +56,15 @@ fun HomeScreen(
 
     Scaffold(
         modifier = Modifier,
-        topBar = { MovieToolbar(title = appName()) },
+        topBar = {
+            val settingsLabel = stringResource(R.string.home_settings)
+            MovieToolbar(
+                title = appName(),
+                actions = persistentListOf(
+                    ToolbarAction(Icons.Default.Settings, settingsLabel) { onNavigate(SettingsNav.Settings) }
+                )
+            )
+        },
         content = { padding ->
             Body(
                 modifier = Modifier.padding(padding),

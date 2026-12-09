@@ -1,0 +1,5 @@
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="settings_dark_mode_title">Dark mode</string>
+    <string name="settings_dark_mode_description">Use a dark theme across the app</string>
+</resources>

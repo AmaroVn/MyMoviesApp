@@ -1,6 +1,7 @@
 package com.andura.movie.detail.presentation
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -26,20 +27,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.andura.designsystem.adaptive.LocalInDetailPane
+import com.andura.designsystem.theme.AccentPink
 import com.andura.designsystem.theme.MovieAppTheme
+import com.andura.designsystem.toolbar.MovieCircleIconButton
 import com.andura.models.Movie
 import com.andura.models.mock
 import android.app.Activity
+import android.content.res.Configuration
 import android.content.Context
 import android.content.ContextWrapper
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
-
-// Design System Colors
-private val DarkText = Color(0xFF111111)
-private val MutedText = Color(0xFF8E8E93)
-private val SurfaceWhite = Color(0xFFFFFFFF)
-private val AccentPink = Color(0xFFFF2D55)
 
 @Composable
 fun MovieDetailsScreen(
@@ -56,6 +54,7 @@ fun MovieDetailsScreen(
     var isSaved by rememberSaveable { mutableStateOf(false) }
     val scrollState = rememberScrollState()
     val inPane = LocalInDetailPane.current
+    val colors = MovieAppTheme.colors
     // Status bar icon color is window-wide: only force light icons when the detail owns the whole window.
     if (!inPane) LightStatusBarIcons()
 
@@ -100,41 +99,25 @@ fun MovieDetailsScreen(
                 // Back Button: only when the detail fills the screen. In the split the list stays
                 // visible, and system back still closes the detail.
                 if (!inPane) {
-                    IconButton(
-                        onClick = onBackClick,
-                        modifier = Modifier
-                            .size(40.dp)
-                            .background(SurfaceWhite, CircleShape)
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
-                            tint = DarkText,
-                            modifier = Modifier.size(20.dp)
-                        )
-                    }
+                    MovieCircleIconButton(
+                        icon = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = "Back",
+                        onClick = onBackClick
+                    )
                 }
 
                 // Share Button
-                IconButton(
-                    onClick = onShareClick,
-                    modifier = Modifier
-                        .size(40.dp)
-                        .background(SurfaceWhite, CircleShape)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Share,
-                        contentDescription = "Share",
-                        tint = DarkText,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
+                MovieCircleIconButton(
+                    icon = Icons.Default.Share,
+                    contentDescription = "Share",
+                    onClick = onShareClick
+                )
             }
 
             // --- 3. Movie Info Overlay Container ---
             Surface(
                 shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
-                color = SurfaceWhite,
+                color = colors.surface,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(top = 320.dp)
@@ -151,7 +134,7 @@ fun MovieDetailsScreen(
                             .width(36.dp)
                             .height(4.dp)
                             .clip(RoundedCornerShape(2.dp))
-                            .background(Color(0xFFE0E0E0))
+                            .background(colors.textSecondary.copy(alpha = 0.4f))
                             .align(Alignment.CenterHorizontally)
                     )
 
@@ -167,7 +150,7 @@ fun MovieDetailsScreen(
                             text = title,
                             fontSize = 26.sp,
                             fontWeight = FontWeight.Bold,
-                            color = DarkText,
+                            color = colors.text,
                             modifier = Modifier.weight(1f)
                         )
 
@@ -176,12 +159,12 @@ fun MovieDetailsScreen(
                             onClick = { isSaved = !isSaved },
                             modifier = Modifier
                                 .size(44.dp)
-                                .background(Color(0xFFF6F6F8), CircleShape)
+                                .background(colors.background, CircleShape)
                         ) {
                             Icon(
                                 imageVector = if (isSaved) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                                 contentDescription = if (isSaved) "Unsave Movie" else "Save Movie",
-                                tint = if (isSaved) AccentPink else DarkText,
+                                tint = if (isSaved) AccentPink else colors.text,
                                 modifier = Modifier.size(22.dp)
                             )
                         }
@@ -196,25 +179,25 @@ fun MovieDetailsScreen(
                         Text(
                             text = "Rating ",
                             fontSize = 14.sp,
-                            color = MutedText
+                            color = colors.textSecondary
                         )
                         Text(
                             text = rating,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
-                            color = DarkText
+                            color = colors.text
                         )
                         Spacer(modifier = Modifier.width(2.dp))
                         Icon(
                             imageVector = Icons.Default.Star,
                             contentDescription = null,
-                            tint = DarkText,
+                            tint = colors.text,
                             modifier = Modifier.size(14.dp)
                         )
                         Text(
                             text = "  •  $year  •  $duration",
                             fontSize = 14.sp,
-                            color = MutedText
+                            color = colors.textSecondary
                         )
                     }
 
@@ -225,7 +208,7 @@ fun MovieDetailsScreen(
                         text = "Synopsis",
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
-                        color = DarkText
+                        color = colors.text
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))
@@ -235,7 +218,7 @@ fun MovieDetailsScreen(
                         text = synopsis,
                         fontSize = 14.sp,
                         lineHeight = 22.sp,
-                        color = DarkText.copy(alpha = 0.8f)
+                        color = colors.text.copy(alpha = 0.8f)
                     )
 
                     Spacer(modifier = Modifier.height(32.dp))
@@ -245,10 +228,11 @@ fun MovieDetailsScreen(
     }
 }
 
-@Preview
+@Preview(name = "Movie detail")
+@Preview(name = "Movie detail (dark)", uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 fun UpcomingMovieCardPreview() {
-    MovieAppTheme {
+    MovieAppTheme(darkTheme = isSystemInDarkTheme()) {
         val movie = Movie.mock()
         MovieDetailsScreen(
             title = movie.title ?: "",

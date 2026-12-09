@@ -28,7 +28,6 @@ dependencies {
     implementation(libs.compose.material)
     implementation(libs.androidx.runtime)
     implementation(libs.androidx.ui.tooling.preview)
-    implementation(libs.kotlinx.collections)
     implementation(libs.koin.compose)
     implementation(libs.koin.annotations)
     ksp(libs.koin.ksp.compiler)

@@ -168,6 +168,11 @@ The screen is the existing toolbar plus a `LazyColumn` with one item, a `Setting
   - `LightScrim` is `0xe6FFFFFF` and `DarkScrim` is `0x801b1b1b`, the AndroidX defaults.
   - The initial `enableEdgeToEdge()` in `onCreate` stays.
 
+**As built (deviations):**
+- **Bar icons.** `SystemBarIcons(dark)` sets `WindowInsetsControllerCompat.isAppearanceLightStatusBars/NavigationBars`. It replaces `enableEdgeToEdge(SystemBarStyle…)`, which is deprecated as of activity 1.14 (Context7). It's the same mechanism the movie detail already uses.
+- **First-frame hold.** Drawing nothing still showed the white window background for ~300 ms on a cold start. An `OnPreDrawListener` on `android.R.id.content` now holds the first draw until `state` is `Ready`, so the system launch screen stays up instead.
+- **`AppModule`.** `:app` had no Koin module, so `AppModule` (`@ComponentScan("com.andura.mymoviesapp")`) is added and registered.
+
 - [ ] **Step 1: Write the failing ViewModel tests.**
   - `startsLoadingThenReady`: with a fake source that hasn't emitted yet, `state.value == Loading`. After it emits `null`, the state is `Ready(null)`.
   - `readyCarriesSavedChoice`: source emits `true` → `Ready(true)`.

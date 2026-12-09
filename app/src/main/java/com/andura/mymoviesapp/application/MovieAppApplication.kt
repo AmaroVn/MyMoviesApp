@@ -4,6 +4,7 @@ import android.app.Application
 import com.andura.data.movie.di.DataMovieModule
 import com.andura.data.settings.di.DataSettingsModule
 import com.andura.home.di.HomeModule
+import com.andura.mymoviesapp.di.AppModule
 import com.andura.movie.di.MovieModule
 import com.andura.network.di.NetworkModule
 import com.andura.settings.di.SettingsModule
@@ -21,6 +22,7 @@ class MovieAppApplication: Application() {
             androidLogger()
             androidContext(this@MovieAppApplication)
             modules(
+                AppModule().module,
                 HomeModule().module,
                 NetworkModule().module,
                 DataMovieModule().module,

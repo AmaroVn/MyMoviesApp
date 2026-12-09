@@ -42,6 +42,7 @@ dependencies {
     implementation(project(":core:network"))
     implementation(project(":core:designsystem"))
     implementation(project(":library:data-movie"))
+    implementation(project(":library:data-settings"))
     implementation(project(":library:models"))
     implementation(libs.androidx.navigation3.ui)
     implementation(libs.androidx.navigation3.runtime)

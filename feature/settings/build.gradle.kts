@@ -25,6 +25,7 @@ android {
 
 dependencies {
     implementation(project(":core:designsystem"))
+    implementation(project(":library:data-settings"))
     implementation(libs.compose.material)
     implementation(libs.androidx.runtime)
     implementation(libs.androidx.ui.tooling.preview)
@@ -34,6 +35,7 @@ dependencies {
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.ui.test.junit4)

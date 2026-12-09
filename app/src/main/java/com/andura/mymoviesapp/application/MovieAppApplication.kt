@@ -2,6 +2,7 @@ package com.andura.mymoviesapp.application
 
 import android.app.Application
 import com.andura.data.movie.di.DataMovieModule
+import com.andura.data.settings.di.DataSettingsModule
 import com.andura.home.di.HomeModule
 import com.andura.movie.di.MovieModule
 import com.andura.network.di.NetworkModule
@@ -23,6 +24,7 @@ class MovieAppApplication: Application() {
                 HomeModule().module,
                 NetworkModule().module,
                 DataMovieModule().module,
+                DataSettingsModule().module,
                 MovieModule().module,
                 SettingsModule().module
             )

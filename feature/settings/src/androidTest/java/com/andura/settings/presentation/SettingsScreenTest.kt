@@ -20,7 +20,7 @@ class SettingsScreenTest {
     val composeRule = createComposeRule()
 
     private fun setContent(
-        state: SettingsViewState = SettingsViewState(),
+        state: SettingsViewState = SettingsViewState(isLoaded = true),
         onAction: (SettingsViewAction) -> Unit = {},
         onBackClick: () -> Unit = {}
     ) {
@@ -57,10 +57,17 @@ class SettingsScreenTest {
     @Test
     fun togglingDarkModeSendsAction() {
         var action: SettingsViewAction? = null
-        setContent(state = SettingsViewState(darkMode = false), onAction = { action = it })
+        setContent(state = SettingsViewState(darkMode = false, isLoaded = true), onAction = { action = it })
 
         composeRule.onNodeWithText("Dark mode").performClick()
 
         assertEquals(SettingsViewAction.DarkModeToggled(true), action)
+    }
+
+    @Test
+    fun hidesDarkModeItemUntilLoaded() {
+        setContent(state = SettingsViewState(isLoaded = false))
+
+        composeRule.onNodeWithText("Dark mode").assertDoesNotExist()
     }
 }

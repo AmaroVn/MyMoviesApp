@@ -59,7 +59,8 @@ fun SettingsContent(
                 .padding(padding)
                 .fillMaxSize()
         ) {
-            item(key = "dark_mode") {
+            // Wait for the saved choice so the switch never flips from a guess to the real value.
+            if (state.isLoaded) item(key = "dark_mode") {
                 SettingsSwitchItem(
                     title = stringResource(R.string.settings_dark_mode_title),
                     description = stringResource(R.string.settings_dark_mode_description),
@@ -76,6 +77,6 @@ fun SettingsContent(
 @Composable
 private fun SettingsContentPreview() {
     MovieAppTheme(darkTheme = isSystemInDarkTheme()) {
-        SettingsContent(state = SettingsViewState(), onAction = {}, onBackClick = {})
+        SettingsContent(state = SettingsViewState(isLoaded = true), onAction = {}, onBackClick = {})
     }
 }

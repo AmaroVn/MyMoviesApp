@@ -1,6 +1,5 @@
 package com.andura.data.settings
 
-import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
@@ -16,13 +15,10 @@ class SettingsLocalDataSourceImplTest {
     @get:Rule
     val tmp = TemporaryFolder()
 
+    private val file get() = File(tmp.root, "settings.preferences_pb")
+
     private fun TestScope.source(): SettingsLocalDataSource =
-        SettingsLocalDataSourceImpl(
-            PreferenceDataStoreFactory.create(
-                scope = backgroundScope,
-                produceFile = { File(tmp.root, "settings.preferences_pb") }
-            )
-        )
+        SettingsLocalDataSourceImpl(createSettingsDataStore(backgroundScope) { file })
 
     @Test
     fun isNullWhenNothingSaved() = runTest {
@@ -44,6 +40,23 @@ class SettingsLocalDataSourceImplTest {
         source.setDarkMode(true)
         source.setDarkMode(false)
         source.setDarkMode(true)
+        assertEquals(true, source.darkMode.first())
+    }
+
+    @Test
+    fun corruptFileFallsBackToFollowingTheSystem() = runTest {
+        file.writeBytes(byteArrayOf(0x7f, 0x00, 0x13, 0x37, 0x42))
+
+        assertNull(source().darkMode.first())
+    }
+
+    @Test
+    fun corruptFileCanBeOverwrittenWithANewChoice() = runTest {
+        file.writeBytes(byteArrayOf(0x7f, 0x00, 0x13, 0x37, 0x42))
+        val source = source()
+
+        source.setDarkMode(true)
+
         assertEquals(true, source.darkMode.first())
     }
 }

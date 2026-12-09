@@ -13,16 +13,21 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
+import java.io.IOException
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class SettingsViewModelTest {
 
     private class FakeSettingsRepository : SettingsRepository {
         override val darkMode = MutableStateFlow<Boolean?>(null)
+        var failWrites = false
         override suspend fun setDarkMode(enabled: Boolean) {
+            if (failWrites) throw IOException("disk full")
             darkMode.value = enabled
         }
     }
@@ -42,8 +47,24 @@ class SettingsViewModelTest {
     }
 
     @Test
+    fun isNotLoadedBeforeTheFirstRead() {
+        assertFalse(viewModel.viewState.value.isLoaded)
+    }
+
+    @Test
     fun startsWithNothingSaved() = runTest {
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.viewState.collect {} }
+
+        assertTrue(viewModel.viewState.value.isLoaded)
+        assertNull(viewModel.viewState.value.darkMode)
+    }
+
+    @Test
+    fun failedSaveKeepsPreviousChoice() = runTest {
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.viewState.collect {} }
+        repository.failWrites = true
+
+        viewModel.dispatchAction(SettingsViewAction.DarkModeToggled(true))
 
         assertNull(viewModel.viewState.value.darkMode)
     }

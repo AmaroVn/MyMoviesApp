@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
+import java.io.IOException
 
 @KoinViewModel
 class SettingsViewModel(
@@ -18,12 +19,18 @@ class SettingsViewModel(
 ) : ViewModel() {
 
     val viewState: StateFlow<SettingsViewState> = observeDarkMode()
-        .map(::SettingsViewState)
+        .map { SettingsViewState(darkMode = it, isLoaded = true) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsViewState())
 
     fun dispatchAction(action: SettingsViewAction) {
         when (action) {
-            is SettingsViewAction.DarkModeToggled -> viewModelScope.launch { setDarkMode(action.enabled) }
+            is SettingsViewAction.DarkModeToggled -> viewModelScope.launch {
+                // A failed save keeps the previous choice; the switch keeps showing what's stored.
+                try {
+                    setDarkMode(action.enabled)
+                } catch (_: IOException) {
+                }
+            }
         }
     }
 }

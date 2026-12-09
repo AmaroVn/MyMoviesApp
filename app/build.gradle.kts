@@ -37,6 +37,7 @@ android {
 dependencies {
     implementation(project(":feature:home"))
     implementation(project(":feature:movie"))
+    implementation(project(":feature:settings"))
     implementation(project(":core:navigation"))
     implementation(project(":core:network"))
     implementation(project(":core:designsystem"))

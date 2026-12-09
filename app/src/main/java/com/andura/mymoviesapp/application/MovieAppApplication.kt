@@ -5,6 +5,7 @@ import com.andura.data.movie.di.DataMovieModule
 import com.andura.home.di.HomeModule
 import com.andura.movie.di.MovieModule
 import com.andura.network.di.NetworkModule
+import com.andura.settings.di.SettingsModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.GlobalContext.startKoin
@@ -22,7 +23,8 @@ class MovieAppApplication: Application() {
                 HomeModule().module,
                 NetworkModule().module,
                 DataMovieModule().module,
-                MovieModule().module
+                MovieModule().module,
+                SettingsModule().module
             )
         }
     }

@@ -24,6 +24,8 @@ import com.andura.mymoviesapp.presentation.adaptive.openMovieDetail
 import com.andura.mymoviesapp.presentation.adaptive.rememberListDetailSceneStrategy
 import com.andura.navigation.keys.home.HomeNav
 import com.andura.navigation.keys.movie.MovieNav
+import com.andura.navigation.keys.settings.SettingsNav
+import com.andura.settings.presentation.SettingsScreen
 import org.koin.androidx.compose.koinViewModel
 
 class MainActivity: ComponentActivity() {
@@ -78,6 +80,9 @@ fun StartNavigation() {
                     onBackClick = popBackStack,
                     onShareClick = {}
                 )
+            }
+            entry<SettingsNav.Settings> {
+                SettingsScreen(onBackClick = popBackStack)
             }
             entry<MovieNav.MovieList>(metadata = listPane()) { item ->
                 MovieListScreen(

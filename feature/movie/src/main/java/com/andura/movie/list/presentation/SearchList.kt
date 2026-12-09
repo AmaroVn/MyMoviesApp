@@ -21,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
-import androidx.paging.compose.itemKey
 import com.andura.designsystem.search.MovieSearchBar
 import com.andura.designsystem.theme.MovieAppTheme
 
@@ -63,7 +62,11 @@ fun SearchScreen(
             ) {
                 items(
                     count = movies.itemCount,
-                    key = movies.itemKey { it.id }
+                    key = { index ->
+                        movies.peek(index)?.let { movie ->
+                            "${movie.id}_$index"
+                        } ?: index
+                    }
                 ) { index ->
                     movies[index]?.let { movie ->
                         SearchMovieItem(

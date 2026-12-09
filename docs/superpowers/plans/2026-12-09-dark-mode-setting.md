@@ -83,7 +83,7 @@
   - Right: a Material 3 `Switch(checked, onCheckedChange = null)`.
 - The whole row is `toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)`.
 - Padding is `dimens.spacing16` horizontally and vertically, with `dimens.spacing16` between the text and the switch.
-- Switch colours: `checkedTrackColor = colors.primary`. Otherwise use the material defaults.
+- Switch colours: `checkedTrackColor = colors.secondary` (the app accent used by "See all"). Otherwise use the material defaults.
 - Previews: on and off, each in light and dark.
 
 - [ ] **Step 1: Write the failing UI tests.**

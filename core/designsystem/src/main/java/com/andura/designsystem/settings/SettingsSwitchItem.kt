@@ -54,7 +54,7 @@ fun SettingsSwitchItem(
             checked = checked,
             // The row handles the toggle so the whole row is one touch target.
             onCheckedChange = null,
-            colors = SwitchDefaults.colors(checkedTrackColor = colors.primary)
+            colors = SwitchDefaults.colors(checkedTrackColor = colors.secondary)
         )
     }
 }

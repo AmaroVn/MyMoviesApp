@@ -124,12 +124,7 @@ fun StartNavigation() {
             }
             entry<MovieNav.MovieDetail>(metadata = detailPane()) { item ->
                 MovieDetailsScreen(
-                    title = item.title,
-                    rating = item.rating,
-                    year = item.year,
-                    duration = item.duration,
-                    synopsis = item.synopsis,
-                    backdropUrl = item.backdropUrl,
+                    detail = item,
                     onBackClick = popBackStack,
                     onShareClick = {}
                 )

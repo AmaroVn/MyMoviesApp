@@ -15,7 +15,6 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -30,7 +29,12 @@ import com.andura.designsystem.adaptive.LocalInDetailPane
 import com.andura.designsystem.theme.AccentPink
 import com.andura.designsystem.theme.MovieAppTheme
 import com.andura.designsystem.toolbar.MovieCircleIconButton
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.andura.models.Movie
+import com.andura.movie.detail.presentation.viewmodel.MovieDetailViewModel
+import com.andura.navigation.keys.movie.MovieNav
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.core.parameter.parametersOf
 import com.andura.models.mock
 import android.app.Activity
 import android.content.res.Configuration
@@ -39,6 +43,36 @@ import android.content.ContextWrapper
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
+/** Detail screen for a navigation entry: the heart is backed by [MovieDetailViewModel]. */
+@Composable
+fun MovieDetailsScreen(
+    detail: MovieNav.MovieDetail,
+    onBackClick: () -> Unit,
+    onShareClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    // Keyed per movie: ViewModels here live as long as the activity, and the tablet split swaps movies in place.
+    viewModel: MovieDetailViewModel = koinViewModel(
+        key = "movie-detail-${detail.movie.id}",
+        parameters = { parametersOf(detail.movie) }
+    ),
+) {
+    val state by viewModel.viewState.collectAsStateWithLifecycle()
+    MovieDetailsScreen(
+        title = detail.title,
+        rating = detail.rating,
+        year = detail.year,
+        duration = detail.duration,
+        synopsis = detail.synopsis,
+        backdropUrl = detail.backdropUrl,
+        isFavorite = state.isFavorite,
+        onFavoriteClick = { viewModel.dispatchAction(MovieDetailViewAction.FavoriteClicked) },
+        onBackClick = onBackClick,
+        onShareClick = onShareClick,
+        modifier = modifier
+    )
+}
+
+/** @param isFavorite null hides the heart (still loading, or the movie can't be saved). */
 @Composable
 fun MovieDetailsScreen(
     title: String,
@@ -47,11 +81,12 @@ fun MovieDetailsScreen(
     duration: String,
     synopsis: String,
     backdropUrl: String,
+    isFavorite: Boolean?,
+    onFavoriteClick: () -> Unit,
     onBackClick: () -> Unit,
     onShareClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var isSaved by rememberSaveable { mutableStateOf(false) }
     val scrollState = rememberScrollState()
     val inPane = LocalInDetailPane.current
     val colors = MovieAppTheme.colors
@@ -154,19 +189,21 @@ fun MovieDetailsScreen(
                             modifier = Modifier.weight(1f)
                         )
 
-                        // Save / Bookmark Icon Button
-                        IconButton(
-                            onClick = { isSaved = !isSaved },
-                            modifier = Modifier
-                                .size(44.dp)
-                                .background(colors.background, CircleShape)
-                        ) {
-                            Icon(
-                                imageVector = if (isSaved) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                                contentDescription = if (isSaved) "Unsave Movie" else "Save Movie",
-                                tint = if (isSaved) AccentPink else colors.text,
-                                modifier = Modifier.size(22.dp)
-                            )
+                        // Favorite (heart) button
+                        if (isFavorite != null) {
+                            IconButton(
+                                onClick = onFavoriteClick,
+                                modifier = Modifier
+                                    .size(44.dp)
+                                    .background(colors.background, CircleShape)
+                            ) {
+                                Icon(
+                                    imageVector = if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                                    contentDescription = if (isFavorite) "Remove from favorites" else "Add to favorites",
+                                    tint = if (isFavorite) AccentPink else colors.text,
+                                    modifier = Modifier.size(22.dp)
+                                )
+                            }
                         }
                     }
 
@@ -241,6 +278,8 @@ fun UpcomingMovieCardPreview() {
             duration = "2h 15m",
             synopsis = movie.overview ?: "",
             backdropUrl = movie.backdropPath ?: "",
+            isFavorite = true,
+            onFavoriteClick = {},
             onBackClick = { /* Navigate back */ },
             onShareClick = { /* Trigger share intent */ }
         )

@@ -1,5 +1,6 @@
 package com.andura.home.data.repository
 
+import com.andura.data.movie.repository.MovieLocalDataSource
 import com.andura.data.movie.repository.MovieRemoteDataSource
 import com.andura.home.domain.repository.HomeRepository
 import com.andura.models.Movie
@@ -8,7 +9,8 @@ import org.koin.core.annotation.Factory
 
 @Factory
 class HomeRepositoryImpl constructor(
-    private val remoteDataSource: MovieRemoteDataSource
+    private val remoteDataSource: MovieRemoteDataSource,
+    private val localDataSource: MovieLocalDataSource,
 ): HomeRepository {
     override suspend fun fetchUpcomingMovies() =
         remoteDataSource.getUpcomingMovies()
@@ -21,4 +23,6 @@ class HomeRepositoryImpl constructor(
 
     override suspend fun fetchDiscoverMovies() =
         remoteDataSource.getDiscoverMovies()
+
+    override fun observeFavorites() = localDataSource.favorites()
 }

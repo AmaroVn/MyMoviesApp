@@ -1,5 +1,6 @@
 package com.andura.data.movie.local
 
+import androidx.room3.ColumnInfo
 import androidx.room3.Entity
 import androidx.room3.PrimaryKey
 
@@ -20,4 +21,6 @@ internal data class FavoriteMovieEntity(
     val video: Boolean?,
     val voteAverage: Double?,
     val voteCount: Int?,
+    /** When it was saved (epoch ms); orders the list. Rows from before this column read 0. */
+    @ColumnInfo(defaultValue = "0") val savedAt: Long,
 )

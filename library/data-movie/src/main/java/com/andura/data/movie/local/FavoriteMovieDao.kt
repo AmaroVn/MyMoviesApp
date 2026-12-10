@@ -11,7 +11,8 @@ internal interface FavoriteMovieDao {
     @Query("SELECT EXISTS(SELECT 1 FROM favorite_movies WHERE id = :id)")
     fun observeIsFavorite(id: Int): Flow<Boolean>
 
-    @Query("SELECT * FROM favorite_movies")
+    /** Most recently saved first; same time falls back to title. */
+    @Query("SELECT * FROM favorite_movies ORDER BY savedAt DESC, title ASC")
     fun observeAll(): Flow<List<FavoriteMovieEntity>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)

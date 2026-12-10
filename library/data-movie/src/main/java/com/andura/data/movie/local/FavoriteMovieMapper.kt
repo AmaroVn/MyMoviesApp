@@ -2,7 +2,7 @@ package com.andura.data.movie.local
 
 import com.andura.models.Movie
 
-internal fun Movie.toEntity(): FavoriteMovieEntity {
+internal fun Movie.toEntity(savedAt: Long): FavoriteMovieEntity {
     val movieId = requireNotNull(id) { "A movie without an id can't be saved as a favorite" }
     return FavoriteMovieEntity(
         id = movieId,
@@ -19,6 +19,7 @@ internal fun Movie.toEntity(): FavoriteMovieEntity {
         video = video,
         voteAverage = voteAverage,
         voteCount = voteCount,
+        savedAt = savedAt,
     )
 }
 

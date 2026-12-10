@@ -22,6 +22,7 @@ import org.junit.runner.RunWith
 class MovieLocalDataSourceTest {
     private lateinit var db: MovieDatabase
     private lateinit var dataSource: MovieLocalDataSource
+    private lateinit var impl: MovieLocalDataSourceImpl
     private val movie = Movie.mock()
     private val movieId = movie.id!!
 
@@ -32,6 +33,7 @@ class MovieLocalDataSourceTest {
             .setDriver(AndroidSQLiteDriver())
             .build()
         dataSource = MovieLocalDataSourceImpl(db.favoriteMovieDao())
+        impl = dataSource as MovieLocalDataSourceImpl
     }
 
     @After
@@ -71,5 +73,34 @@ class MovieLocalDataSourceTest {
     @Test(expected = IllegalArgumentException::class)
     fun movieWithoutIdIsRejected() = runTest {
         dataSource.saveFavorite(movie.copy(id = null))
+    }
+
+    private suspend fun saveAt(time: Long, movie: Movie) {
+        impl.now = { time }
+        dataSource.saveFavorite(movie)
+    }
+
+    private suspend fun savedTitles() = dataSource.favorites().first().map { it.title }
+
+    @Test
+    fun favoritesAreMostRecentFirst() = runTest {
+        saveAt(1, Movie(id = 1, title = "A"))
+        saveAt(2, Movie(id = 2, title = "B"))
+        assertEquals(listOf("B", "A"), savedTitles())
+    }
+
+    @Test
+    fun resavingMovesToTop() = runTest {
+        saveAt(1, Movie(id = 1, title = "A"))
+        saveAt(2, Movie(id = 2, title = "B"))
+        saveAt(3, Movie(id = 1, title = "A"))
+        assertEquals(listOf("A", "B"), savedTitles())
+    }
+
+    @Test
+    fun sameSavedAtSortsByTitle() = runTest {
+        saveAt(0, Movie(id = 1, title = "Beta"))
+        saveAt(0, Movie(id = 2, title = "Alpha"))
+        assertEquals(listOf("Alpha", "Beta"), savedTitles())
     }
 }

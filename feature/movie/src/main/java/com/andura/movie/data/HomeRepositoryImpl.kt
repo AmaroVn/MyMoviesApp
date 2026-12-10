@@ -1,5 +1,7 @@
 package com.andura.movie.data
 
+import androidx.paging.LoadState
+import androidx.paging.LoadStates
 import androidx.paging.PagingData
 import com.andura.data.movie.repository.MovieLocalDataSource
 import com.andura.data.movie.repository.MovieRemoteDataSource
@@ -29,9 +31,18 @@ class HomeRepositoryImpl constructor(
 
     override suspend fun getMoviesPaginated(featureName: String): Flow<PagingData<Movie>> {
         // Favorites live in the local database: the whole (small) list is one page, re-emitted on every change.
+        // The load states must be explicit: without them the list keeps showing its refresh spinner
+        // after a re-emission (e.g. when the last favorite is removed).
         if (featureName == FeatureName.FAVORITE_MOVIES.name) {
-            return localDataSource.favorites().map { PagingData.from(it) }
+            return localDataSource.favorites().map { PagingData.from(it, sourceLoadStates = COMPLETE) }
         }
         return remoteDataSource.getMoviesPaginated(featureName)
     }
 }
+
+/** Nothing loading and nothing more to load: the whole favorites list is already there. */
+private val COMPLETE = LoadStates(
+    refresh = LoadState.NotLoading(endOfPaginationReached = true),
+    prepend = LoadState.NotLoading(endOfPaginationReached = true),
+    append = LoadState.NotLoading(endOfPaginationReached = true),
+)

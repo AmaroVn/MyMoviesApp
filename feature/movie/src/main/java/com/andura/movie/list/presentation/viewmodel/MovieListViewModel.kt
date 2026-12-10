@@ -17,6 +17,7 @@ import com.andura.movie.domain.usecases.FetchNowPlayingMoviesUseCase
 import com.andura.movie.domain.usecases.FetchUpcomingMoviesUseCase
 import com.andura.movie.list.presentation.MovieListEvent
 import com.andura.movie.list.presentation.MovieListItem
+import com.andura.navigation.keys.movie.FeatureName
 import com.andura.navigation.keys.movie.MovieNav
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -102,6 +103,9 @@ class MovieListViewModel(
     }
 
     fun refresh(featureName: String) {
+        // Favorites already follow the database live; their load states never change, so a refresh
+        // would never be reported as finished and the spinner would stay on.
+        if (featureName == FeatureName.FAVORITE_MOVIES.name) return
         if (_isRefreshing.value) return
         _isRefreshing.value = true
         loadData(featureName)

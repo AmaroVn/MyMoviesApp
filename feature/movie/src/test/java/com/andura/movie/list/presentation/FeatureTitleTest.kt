@@ -13,6 +13,7 @@ class FeatureTitleTest {
         assertEquals(R.string.movie_list_title_popular, featureTitleRes(FeatureName.BEST_MOVIES.name))
         assertEquals(R.string.movie_list_title_now_playing, featureTitleRes(FeatureName.NOW_PLAYING_MOVIES.name))
         assertEquals(R.string.movie_list_title_discover, featureTitleRes(FeatureName.DISCOVER_MOVIES.name))
+        assertEquals(R.string.movie_list_title_favorites, featureTitleRes(FeatureName.FAVORITE_MOVIES.name))
     }
 
     @Test

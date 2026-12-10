@@ -74,6 +74,7 @@ androidx-runtime = { group = "androidx.compose.runtime", name = "runtime", versi
 kotlinx-collections = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version.ref = "kotlinx-collections" }
 androidx-paging-runtime = { group = "androidx.paging", name = "paging-runtime", version.ref = "paging-runtime" }
 androidx-paging-compose = { module = "androidx.paging:paging-compose", name = "paging-compose", version.ref = "paging-compose" }
+androidx-paging-testing = { module = "androidx.paging:paging-testing", version.ref = "paging-runtime" }
 
 [plugins]
 androidx-room3 = { id = "androidx.room3", version.ref = "room3" }

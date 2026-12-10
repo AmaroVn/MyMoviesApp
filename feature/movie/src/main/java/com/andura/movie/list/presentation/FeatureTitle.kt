@@ -13,5 +13,6 @@ fun featureTitleRes(featureName: String): Int = when (featureName) {
     FeatureName.UPCOMING_MOVIES.name -> R.string.movie_list_title_upcoming
     FeatureName.NOW_PLAYING_MOVIES.name -> R.string.movie_list_title_now_playing
     FeatureName.DISCOVER_MOVIES.name -> R.string.movie_list_title_discover
+    FeatureName.FAVORITE_MOVIES.name -> R.string.movie_list_title_favorites
     else -> R.string.movie_list_title_popular
 }

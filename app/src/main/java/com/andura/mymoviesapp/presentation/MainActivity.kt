@@ -22,6 +22,7 @@ import com.andura.designsystem.theme.MovieAppTheme
 import com.andura.home.presentation.HomeScreen
 import com.andura.home.presentation.viewmodel.BestMoviesViewModel
 import com.andura.home.presentation.viewmodel.DiscoverMoviesViewModel
+import com.andura.home.presentation.viewmodel.FavoriteMoviesViewModel
 import com.andura.home.presentation.viewmodel.NowPlayingMoviesViewModel
 import com.andura.home.presentation.viewmodel.UpcomingMoviesViewModel
 import com.andura.movie.detail.presentation.MovieDetailPlaceholder
@@ -109,12 +110,14 @@ fun StartNavigation() {
         backStack = backStack,
         sceneStrategies = listOf(listDetailStrategy),
         entryProvider = entryProvider {
+            val favoriteMoviesViewModel: FavoriteMoviesViewModel = koinViewModel()
             val upcomingViewModel: UpcomingMoviesViewModel = koinViewModel()
             val bestMoviesViewModel: BestMoviesViewModel = koinViewModel()
             val nowPlayingMoviesViewModel: NowPlayingMoviesViewModel = koinViewModel()
             val discoverMoviesViewModel: DiscoverMoviesViewModel = koinViewModel()
             entry<HomeNav.Home> {
                 HomeScreen(
+                    favoriteMoviesViewModel,
                     upcomingViewModel,
                     bestMoviesViewModel,
                     nowPlayingMoviesViewModel,

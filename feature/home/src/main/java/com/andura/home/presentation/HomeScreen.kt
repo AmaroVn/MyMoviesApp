@@ -25,11 +25,13 @@ import com.andura.home.presentation.component.MoviesSection
 import com.andura.home.presentation.component.UpcomingMoviesSection
 import com.andura.home.presentation.viewmodel.BestMoviesViewModel
 import com.andura.home.presentation.viewmodel.DiscoverMoviesViewModel
+import com.andura.home.presentation.viewmodel.FavoriteMoviesViewModel
 import com.andura.home.presentation.viewmodel.NowPlayingMoviesViewModel
 import com.andura.home.presentation.viewmodel.UpcomingMoviesViewModel
 import com.andura.models.Movie
 import com.andura.models.mock
 import com.andura.navigation.keys.settings.SettingsNav
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.collectLatest
@@ -37,6 +39,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun HomeScreen(
+    favoriteMoviesViewModel: FavoriteMoviesViewModel,
     upcomingMoviesViewModel: UpcomingMoviesViewModel,
     bestMoviesViewModel: BestMoviesViewModel,
     nowPlayingMoviesViewModel: NowPlayingMoviesViewModel,
@@ -44,11 +47,13 @@ fun HomeScreen(
     onNavigate: (NavKey) -> Unit = {}
 ) {
     ObserverEvents(
+        favoriteMoviesViewModel,
         upcomingMoviesViewModel,
         nowPlayingMoviesViewModel,
         discoverMoviesViewModel,
         onNavigate
     )
+    val favoriteMovies = favoriteMoviesViewModel.viewState.collectAsState()
     val upcomingMoviesViewState = upcomingMoviesViewModel.viewState.collectAsState()
     val bestMoviesViewState = bestMoviesViewModel.viewState.collectAsState()
     val nowPlayingMoviesViewState = nowPlayingMoviesViewModel.viewState.collectAsState()
@@ -68,6 +73,13 @@ fun HomeScreen(
         content = { padding ->
             Body(
                 modifier = Modifier.padding(padding),
+                favoriteMovies = favoriteMovies.value,
+                onFavoriteMovieClick = {
+                    favoriteMoviesViewModel.dispatchAction(HomeViewAction.MovieClicked(it))
+                },
+                onSeeAllFavoritesClick = {
+                    favoriteMoviesViewModel.dispatchAction(HomeViewAction.SeeAllMoviesClicked)
+                },
                 upcomingMoviesViewState = upcomingMoviesViewState.value,
                 nowPlayingMoviesViewState = nowPlayingMoviesViewState.value,
                 discoverMoviesViewState = discoverMoviesViewState.value,
@@ -114,12 +126,18 @@ fun HomeScreen(
 
 @Composable
 private fun ObserverEvents(
+    favoriteMoviesViewModel: FavoriteMoviesViewModel,
     upcomingMoviesViewModel: UpcomingMoviesViewModel,
     nowPlayingMoviesViewModel: NowPlayingMoviesViewModel,
     discoverMoviesViewModel: DiscoverMoviesViewModel,
     onNavigate: (NavKey) -> Unit = {}
 ) {
     LaunchedEffect(Unit) {
+        launch {
+            favoriteMoviesViewModel.event.collectLatest { event ->
+                handleEvents(event, onNavigate)
+            }
+        }
         launch {
             upcomingMoviesViewModel.event.collectLatest { event ->
                 handleEvents(event, onNavigate)
@@ -149,6 +167,9 @@ private fun handleEvents(event: HomeViewEvent, onNavigate: (NavKey) -> Unit) {
 @Composable
 fun Body(
     modifier: Modifier,
+    favoriteMovies: ImmutableList<Movie> = persistentListOf(),
+    onFavoriteMovieClick: (Movie) -> Unit = {},
+    onSeeAllFavoritesClick: () -> Unit = {},
     upcomingMoviesViewState: HomeViewState,
     nowPlayingMoviesViewState: HomeViewState,
     discoverMoviesViewState: HomeViewState,
@@ -164,11 +185,28 @@ fun Body(
             .fillMaxHeight()
             .verticalScroll(rememberScrollState())
     ) {
+        SetupFavoriteMovies(favoriteMovies, onFavoriteMovieClick, onSeeAllFavoritesClick)
         SetupUpcomingMovies(upcomingMoviesViewState, onUpcomingMovieClick, onSeeAllUpcomingClick)
         SetupNowPlayingMovies(nowPlayingMoviesViewState, onNowPlayingMovieClick, onSeeAllNowPlayingClick)
         SetupDiscoverMovies(discoverMoviesViewState, onDiscoverMovieClick, onSeeAllDiscoverClick)
         // SetupBestMovies(bestMoviesViewState)
     }
+}
+
+/** "My Favorites" row: only shown once at least one movie is saved. */
+@Composable
+fun SetupFavoriteMovies(
+    favoriteMovies: ImmutableList<Movie>,
+    onFavoriteMovieClick: (Movie) -> Unit = {},
+    onSeeAllFavoritesClick: () -> Unit = {}
+) {
+    if (favoriteMovies.isEmpty()) return
+    MoviesSection(
+        title = stringResource(R.string.home_favorites_title),
+        movies = favoriteMovies,
+        onSeeAllClick = onSeeAllFavoritesClick,
+        onMovieClick = onFavoriteMovieClick
+    )
 }
 
 @Composable

@@ -25,5 +25,6 @@ enum class FeatureName(name: String) {
     UPCOMING_MOVIES("upcoming_movies"),
     BEST_MOVIES("best_movies"),
     NOW_PLAYING_MOVIES("now_playing_movies"),
-    DISCOVER_MOVIES("discover_movies")
+    DISCOVER_MOVIES("discover_movies"),
+    FAVORITE_MOVIES("favorite_movies")
 }

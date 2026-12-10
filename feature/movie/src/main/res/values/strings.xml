@@ -4,5 +4,6 @@
     <string name="movie_list_title_popular">Popular movies</string>
     <string name="movie_list_title_now_playing">Now playing</string>
     <string name="movie_list_title_discover">Discover</string>
+    <string name="movie_list_title_favorites">My Favorites</string>
     <string name="movie_detail_placeholder">Select a movie to see details</string>
 </resources>

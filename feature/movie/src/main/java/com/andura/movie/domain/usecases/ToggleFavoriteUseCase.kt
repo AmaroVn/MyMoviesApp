@@ -7,7 +7,8 @@ import org.koin.core.annotation.Factory
 
 /**
  * Saves the movie if it isn't a favorite yet, removes it otherwise.
- * Decides from what is stored, not from the screen, so fast double taps stay consistent.
+ * Decides from what is stored, not from the screen. Callers must not run two toggles at once
+ * for the same movie (read-then-write); [com.andura.movie.detail.presentation.viewmodel.MovieDetailViewModel] serializes them.
  */
 @Factory
 class ToggleFavoriteUseCase(

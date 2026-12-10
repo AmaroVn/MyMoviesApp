@@ -11,6 +11,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
@@ -87,5 +88,23 @@ class MovieDetailViewModelTest {
         collect(vm)
         vm.dispatchAction(MovieDetailViewAction.FavoriteClicked)
         assertEquals(false, vm.viewState.value.isFavorite)
+    }
+
+    @Test
+    fun fastDoubleTapEndsUnsaved() = runTest {
+        repository.readDelayMs = 100
+        val vm = viewModel()
+        vm.dispatchAction(MovieDetailViewAction.FavoriteClicked)
+        vm.dispatchAction(MovieDetailViewAction.FavoriteClicked)
+        advanceUntilIdle()
+        assertTrue(repository.saved.value.isEmpty())
+    }
+
+    @Test
+    fun readFailureHidesHeartInsteadOfShowingNotFavorite() = runTest {
+        repository.failReads = true
+        val vm = viewModel()
+        collect(vm)
+        assertNull(vm.viewState.value.isFavorite)
     }
 }

@@ -15,6 +15,8 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import org.koin.android.annotation.KoinViewModel
 import org.koin.core.annotation.InjectedParam
 
@@ -25,9 +27,15 @@ class MovieDetailViewModel(
     private val toggleFavorite: ToggleFavoriteUseCase,
 ) : ViewModel() {
 
+    // One toggle at a time: each reads the stored state and then writes, so fast taps must not overlap.
+    private val toggleLock = Mutex()
+
     val viewState: StateFlow<MovieDetailViewState> = (
         movie.id?.let { id ->
-            observeIsFavorite(id).catch { emit(false) }.map { MovieDetailViewState(isFavorite = it) }
+            observeIsFavorite(id)
+                .map { MovieDetailViewState(isFavorite = it) }
+                // If the saved state can't be read, hide the heart rather than claim "not favorite".
+                .catch { emit(MovieDetailViewState()) }
         } ?: flowOf(MovieDetailViewState())
         ).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MovieDetailViewState())
 
@@ -38,7 +46,7 @@ class MovieDetailViewModel(
                 viewModelScope.launch {
                     // A failed write leaves the database as it was; the heart keeps showing what's stored.
                     try {
-                        toggleFavorite(movie)
+                        toggleLock.withLock { toggleFavorite(movie) }
                     } catch (e: CancellationException) {
                         throw e
                     } catch (_: Exception) {

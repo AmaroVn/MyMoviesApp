@@ -16,6 +16,7 @@ import com.andura.movie.domain.usecases.FetchMoviesWithPaginationUseCase
 import com.andura.movie.domain.usecases.FetchNowPlayingMoviesUseCase
 import com.andura.movie.domain.usecases.FetchUpcomingMoviesUseCase
 import com.andura.movie.list.presentation.MovieListEvent
+import com.andura.movie.list.presentation.MovieListItem
 import com.andura.navigation.keys.movie.MovieNav
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -62,7 +63,7 @@ class MovieListViewModel(
         .distinctUntilChanged()
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    val filteredMovies: Flow<PagingData<SearchMovieUiModel>> = combine(
+    val filteredMovies: Flow<PagingData<MovieListItem>> = combine(
         _featureName,
         debouncedSearchQuery,
         _reloadTrigger
@@ -75,9 +76,9 @@ class MovieListViewModel(
             fetchMoviesWithPaginationUseCase(feature)
                 .map { pagingData ->
                     pagingData.map { movie ->
-                        movie.toSearchMovieUiModel()
-                    }.filter { movie ->
-                        if (query.isBlank()) true else movie.title.contains(query, ignoreCase = true)
+                        MovieListItem(movie = movie, ui = movie.toSearchMovieUiModel())
+                    }.filter { item ->
+                        if (query.isBlank()) true else item.ui.title.contains(query, ignoreCase = true)
                     }
                 }
         }
@@ -106,16 +107,17 @@ class MovieListViewModel(
         loadData(featureName)
     }
 
-    fun handleMovieClick(movie: SearchMovieUiModel) {
+    fun handleMovieClick(item: MovieListItem) {
         emitEvent(
             MovieListEvent.Navigate(
                 MovieNav.MovieDetail(
-                    title = movie.title,
+                    title = item.ui.title,
                     rating = "",
-                    year = movie.releaseDate,
+                    year = item.ui.releaseDate,
                     duration = "",
-                    synopsis = movie.description,
-                    backdropUrl = movie.posterUrl,
+                    synopsis = item.ui.description,
+                    backdropUrl = item.ui.posterUrl,
+                    movie = item.movie,
                 )
             )
         )

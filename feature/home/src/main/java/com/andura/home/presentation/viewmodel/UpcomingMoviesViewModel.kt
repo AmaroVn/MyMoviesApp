@@ -73,6 +73,7 @@ class UpcomingMoviesViewModel constructor(
                     duration = "",
                     synopsis = movie.overview ?: "",
                     backdropUrl = movie.backdropPath ?: "",
+                    movie = movie,
                 )
             )
         )

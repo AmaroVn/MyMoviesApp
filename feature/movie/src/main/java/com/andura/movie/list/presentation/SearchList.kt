@@ -1,7 +1,6 @@
 package com.andura.movie.list.presentation
 
 import SearchMovieItem
-import SearchMovieUiModel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,12 +27,12 @@ import com.andura.designsystem.theme.MovieAppTheme
 @Composable
 fun SearchScreen(
     searchQuery: String,
-    movies: LazyPagingItems<SearchMovieUiModel>,
+    movies: LazyPagingItems<MovieListItem>,
     isRefreshing: Boolean,
     isLoadingMore: Boolean,
     onQueryChange: (String) -> Unit,
     onRefresh: () -> Unit,
-    onMovieClick: (SearchMovieUiModel) -> Unit,
+    onMovieClick: (MovieListItem) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val listState = rememberLazyListState()
@@ -63,15 +62,15 @@ fun SearchScreen(
                 items(
                     count = movies.itemCount,
                     key = { index ->
-                        movies.peek(index)?.let { movie ->
-                            "${movie.id}_$index"
+                        movies.peek(index)?.let { item ->
+                            "${item.ui.id}_$index"
                         } ?: index
                     }
                 ) { index ->
-                    movies[index]?.let { movie ->
+                    movies[index]?.let { item ->
                         SearchMovieItem(
-                            movie = movie,
-                            onMovieClick = { clicked -> onMovieClick(clicked) }
+                            movie = item.ui,
+                            onMovieClick = { onMovieClick(item) }
                         )
                     }
                 }

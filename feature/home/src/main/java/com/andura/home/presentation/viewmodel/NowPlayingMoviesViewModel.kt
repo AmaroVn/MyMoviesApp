@@ -72,6 +72,7 @@ class NowPlayingMoviesViewModel constructor(
                     duration = "",
                     synopsis = movie.overview ?: "",
                     backdropUrl = movie.backdropPath ?: "",
+                    movie = movie,
                 )
             )
         )

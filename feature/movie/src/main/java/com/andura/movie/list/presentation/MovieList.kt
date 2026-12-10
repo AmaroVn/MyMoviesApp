@@ -1,6 +1,5 @@
 package com.andura.movie.list.presentation
 
-import SearchMovieUiModel
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.padding
@@ -32,7 +31,7 @@ fun MovieListScreen(
     val isRefreshing by movieListViewModel.isRefreshing.collectAsStateWithLifecycle()
     val isLoadingMore by movieListViewModel.isLoadingMore.collectAsStateWithLifecycle()
 
-    val movies: LazyPagingItems<SearchMovieUiModel> = movieListViewModel.filteredMovies.collectAsLazyPagingItems()
+    val movies: LazyPagingItems<MovieListItem> = movieListViewModel.filteredMovies.collectAsLazyPagingItems()
 
     Scaffold(
         modifier = Modifier,
@@ -90,13 +89,13 @@ private fun handleEvents(event: MovieListEvent, onNavigate: (NavKey) -> Unit) {
 @Composable
 fun Body(
     modifier: Modifier,
-    movies: LazyPagingItems<SearchMovieUiModel>,
+    movies: LazyPagingItems<MovieListItem>,
     searchQuery: String,
     isRefreshing: Boolean = false,
     isLoadingMore: Boolean = false,
     onQueryChanged: (String) -> Unit = {},
     onRefresh: () -> Unit = {},
-    onMovieClick: (SearchMovieUiModel) -> Unit = {}
+    onMovieClick: (MovieListItem) -> Unit = {}
 ) {
     Column(
         modifier = modifier.fillMaxHeight()

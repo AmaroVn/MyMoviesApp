@@ -1,6 +1,7 @@
 package com.andura.navigation.keys.movie
 
 import androidx.navigation3.runtime.NavKey
+import com.andura.models.Movie
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -15,7 +16,8 @@ sealed interface  MovieNav: NavKey {
         val year: String,
         val duration: String,
         val synopsis: String,
-        val backdropUrl: String
+        val backdropUrl: String,
+        val movie: Movie,
     ) : MovieNav
 }
 

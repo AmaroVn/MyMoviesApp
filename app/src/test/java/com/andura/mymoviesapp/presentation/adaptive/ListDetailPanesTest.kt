@@ -3,6 +3,7 @@ package com.andura.mymoviesapp.presentation.adaptive
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavKey
 import com.andura.navigation.keys.home.HomeNav
+import com.andura.models.Movie
 import com.andura.navigation.keys.movie.MovieNav
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -16,7 +17,7 @@ class ListDetailPanesTest {
     private val detail = NavEntry<Any>("detail", metadata = detailPane()) {}
 
     private val listKey = MovieNav.MovieList("BEST_MOVIES")
-    private fun movie(title: String) = MovieNav.MovieDetail(title, "", "", "", "", "")
+    private fun movie(title: String) = MovieNav.MovieDetail(title, "", "", "", "", "", Movie(id = title.hashCode(), title = title))
     private val d1 = movie("Dune")
     private val d2 = movie("Alien")
 

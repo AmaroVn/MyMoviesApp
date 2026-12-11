@@ -1,0 +1,13 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>MaxLineLength:ListDetailPanesTest.kt:ListDetailPanesTest$private fun movie</ID>
+    <ID>MaxLineLength:MainActivity.kt:if (key is MovieNav.MovieDetail &amp;&amp; listDetailStrategy.isWide) backStack.openMovieDetail(key) else backStack.add(key)</ID>
+    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt:com.andura.mymoviesapp.ExampleUnitTest.kt</ID>
+    <ID>NewLineAtEndOfFile:MainActivity.kt:com.andura.mymoviesapp.presentation.MainActivity.kt</ID>
+    <ID>NewLineAtEndOfFile:MovieAppApplication.kt:com.andura.mymoviesapp.application.MovieAppApplication.kt</ID>
+    <ID>ReturnCount:ListDetailPanes.kt:fun &lt;T : Any&gt; selectListDetailPanes: ListDetailPanes&lt;T&gt;?</ID>
+    <ID>WildcardImport:ExampleUnitTest.kt:import org.junit.Assert.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

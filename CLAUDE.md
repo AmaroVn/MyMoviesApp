@@ -18,7 +18,11 @@ Gradle Kotlin DSL with a version catalog (`gradle/libs.versions.toml`). AGP 9.x 
 ./gradlew :feature:movie:testDebugUnitTest --tests "com.andura.movie.ExampleUnitTest"   # single test class (append .methodName for one method)
 ./gradlew connectedAndroidTest               # instrumented tests (needs a device)
 ./gradlew lint
+./gradlew detekt                             # static analysis, all modules (also runs as part of `check`)
+./gradlew :feature:movie:detekt              # one module
 ```
+
+**Detekt.** Applied to every module from the root `build.gradle.kts` (detekt 2.x + Compose Rules). Shared config: `config/detekt/detekt.yml` (only overrides on top of detekt's defaults). Each module has a `detekt-baseline.xml` holding pre-existing findings; new code must pass without new findings. Fix findings rather than adding them to the baseline; regenerate with `./gradlew detektBaseline` only to deliberately accept the current state (e.g. after cleaning up baselined issues). Reports: `<module>/build/reports/detekt/`.
 
 Tests are currently only the Android Studio `Example*Test` placeholders.
 

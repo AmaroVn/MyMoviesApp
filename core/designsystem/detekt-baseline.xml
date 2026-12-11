@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComposableParamOrder:BestMovieCard.kt:@Composable fun BestMovieCard</ID>
+    <ID>ComposableParamOrder:ShimmerEffect.kt:@Composable fun Modifier.shimmer: Modifier</ID>
+    <ID>CompositionLocalAllowlist:Color.kt:val LocalColors = staticCompositionLocalOf { MovieColors() }</ID>
+    <ID>CompositionLocalAllowlist:Dimens.kt:val LocalDimens = staticCompositionLocalOf { MovieDimens() }</ID>
+    <ID>CompositionLocalAllowlist:LocalInDetailPane.kt:/** * True when a screen is shown as the detail pane of a list-detail split rather than full screen. * Screens use it to drop full-screen-only behavior, such as forcing the status bar icon color. */ val LocalInDetailPane: ProvidableCompositionLocal&lt;Boolean&gt; = staticCompositionLocalOf { false }</ID>
+    <ID>CompositionLocalAllowlist:Typography.kt:val LocalTypography = staticCompositionLocalOf { MovieTypography() }</ID>
+    <ID>MagicNumber:Dimens.kt:MovieDimens$0.01</ID>
+    <ID>MatchingDeclarationName:Color.kt:MovieColors</ID>
+    <ID>MatchingDeclarationName:Dimens.kt:MovieDimens</ID>
+    <ID>MatchingDeclarationName:SearchMovieItem.kt:SearchMovieUiModel</ID>
+    <ID>MaxLineLength:BestMovieCard.kt:imageUrl = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvGsj6rt8Pgxb5aaYAv83Icy91iAgJiVOIfTgdBI6FLj-ckwKOR5qDV3_C&amp;s=10"</ID>
+    <ID>ModifierMissing:Search.kt:@Composable fun SearchBarSample</ID>
+    <ID>ModifierMissing:ShimmerEffect.kt:@Composable fun ShimmerItem</ID>
+    <ID>NewLineAtEndOfFile:BestMovieCard.kt:com.andura.designsystem.card.BestMovieCard.kt</ID>
+    <ID>NewLineAtEndOfFile:Dimens.kt:com.andura.designsystem.theme.Dimens.kt</ID>
+    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt:com.andura.designsystem.ExampleUnitTest.kt</ID>
+    <ID>NewLineAtEndOfFile:Search.kt:com.andura.designsystem.search.Search.kt</ID>
+    <ID>NewLineAtEndOfFile:SearchMovieItem.kt:.SearchMovieItem.kt</ID>
+    <ID>NewLineAtEndOfFile:ShimmerEffect.kt:com.andura.designsystem.loading.ShimmerEffect.kt</ID>
+    <ID>NewLineAtEndOfFile:Theme.kt:com.andura.designsystem.theme.Theme.kt</ID>
+    <ID>NewLineAtEndOfFile:UpcomingCard.kt:com.andura.designsystem.card.UpcomingCard.kt</ID>
+    <ID>PreviewPublic:BestMovieCard.kt:@Preview() @Composable fun BestMovieCardPreview</ID>
+    <ID>PreviewPublic:Search.kt:@Preview(showBackground = true) @Composable fun MovieSearchBarPreview</ID>
+    <ID>PreviewPublic:ShimmerEffect.kt:@Preview(showBackground = true) @Composable fun LoadingStatePreview</ID>
+    <ID>PreviewPublic:UpcomingCard.kt:@Preview @Composable fun UpcomingMovieCardPreview</ID>
+    <ID>TopLevelPropertyNaming:MovieToolbar.kt:const val MovieToolbarTestTag = "MovieToolbar"</ID>
+    <ID>TopLevelPropertyNaming:MovieToolbar.kt:private const val MaxToolbarActions = 2</ID>
+    <ID>WildcardImport:ExampleUnitTest.kt:import org.junit.Assert.*</ID>
+    <ID>WildcardImport:SearchMovieItem.kt:import androidx.compose.foundation.layout.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

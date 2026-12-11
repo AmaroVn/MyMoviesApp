@@ -1,0 +1,40 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComposableParamOrder:HomeScreen.kt:@Composable fun Body</ID>
+    <ID>ComposableParamOrder:MoviesSection.kt:@Composable fun MoviesSection</ID>
+    <ID>ComposableParamOrder:UpcomingMoviesSection.kt:@Composable fun UpcomingMoviesSection</ID>
+    <ID>LambdaParameterInRestartableEffect:HomeScreen.kt:onNavigate: (NavKey) -&gt; Unit = {}</ID>
+    <ID>ModifierMissing:HomeScreen.kt:@Composable fun HomeScreen</ID>
+    <ID>ModifierWithoutDefault:HomeScreen.kt:modifier: Modifier</ID>
+    <ID>NewLineAtEndOfFile:BestMoviesViewModel.kt:com.andura.home.presentation.viewmodel.BestMoviesViewModel.kt</ID>
+    <ID>NewLineAtEndOfFile:DiscoverMoviesViewModel.kt:com.andura.home.presentation.viewmodel.DiscoverMoviesViewModel.kt</ID>
+    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt:com.andura.home.ExampleUnitTest.kt</ID>
+    <ID>NewLineAtEndOfFile:FetchBestsViewMoviesUseCase.kt:com.andura.home.domain.usecases.FetchBestsViewMoviesUseCase.kt</ID>
+    <ID>NewLineAtEndOfFile:FetchDiscoverMoviesUseCase.kt:com.andura.home.domain.usecases.FetchDiscoverMoviesUseCase.kt</ID>
+    <ID>NewLineAtEndOfFile:FetchNowPlayingMoviesUseCase.kt:com.andura.home.domain.usecases.FetchNowPlayingMoviesUseCase.kt</ID>
+    <ID>NewLineAtEndOfFile:FetchUpcomingMoviesUseCase.kt:com.andura.home.domain.usecases.FetchUpcomingMoviesUseCase.kt</ID>
+    <ID>NewLineAtEndOfFile:FetchUpcomingMoviesUseCaseImpl.kt:com.andura.home.domain.usecases.FetchUpcomingMoviesUseCaseImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:HomeModule.kt:com.andura.home.di.HomeModule.kt</ID>
+    <ID>NewLineAtEndOfFile:HomeRepository.kt:com.andura.home.domain.repository.HomeRepository.kt</ID>
+    <ID>NewLineAtEndOfFile:HomeRepositoryImpl.kt:com.andura.home.data.repository.HomeRepositoryImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:HomeViewAction.kt:com.andura.home.presentation.HomeViewAction.kt</ID>
+    <ID>NewLineAtEndOfFile:HomeViewEvent.kt:com.andura.home.presentation.HomeViewEvent.kt</ID>
+    <ID>NewLineAtEndOfFile:HomeViewState.kt:com.andura.home.presentation.HomeViewState.kt</ID>
+    <ID>NewLineAtEndOfFile:NowPlayingMoviesViewModel.kt:com.andura.home.presentation.viewmodel.NowPlayingMoviesViewModel.kt</ID>
+    <ID>NewLineAtEndOfFile:UpcomingMoviesViewModel.kt:com.andura.home.presentation.viewmodel.UpcomingMoviesViewModel.kt</ID>
+    <ID>RedundantConstructorKeyword:BestMoviesViewModel.kt:BestMoviesViewModel</ID>
+    <ID>RedundantConstructorKeyword:DiscoverMoviesViewModel.kt:DiscoverMoviesViewModel</ID>
+    <ID>RedundantConstructorKeyword:FetchBestsViewMoviesUseCase.kt:FetchBestsViewMoviesUseCaseImpl</ID>
+    <ID>RedundantConstructorKeyword:FetchDiscoverMoviesUseCase.kt:FetchDiscoverMoviesUseCaseImpl</ID>
+    <ID>RedundantConstructorKeyword:FetchNowPlayingMoviesUseCase.kt:FetchNowPlayingMoviesUseCaseImpl</ID>
+    <ID>RedundantConstructorKeyword:FetchUpcomingMoviesUseCaseImpl.kt:FetchUpcomingMoviesUseCaseImpl</ID>
+    <ID>RedundantConstructorKeyword:HomeRepositoryImpl.kt:HomeRepositoryImpl</ID>
+    <ID>RedundantConstructorKeyword:NowPlayingMoviesViewModel.kt:NowPlayingMoviesViewModel</ID>
+    <ID>RedundantConstructorKeyword:UpcomingMoviesViewModel.kt:UpcomingMoviesViewModel</ID>
+    <ID>TooManyFunctions:HomeScreen.kt:com.andura.home.presentation.HomeScreen.kt</ID>
+    <ID>ViewModelForwarding:HomeScreen.kt:ObserverEvents( favoriteMoviesViewModel, upcomingMoviesViewModel, nowPlayingMoviesViewModel, discoverMoviesViewModel, onNavigate )</ID>
+    <ID>WildcardImport:ExampleUnitTest.kt:import org.junit.Assert.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

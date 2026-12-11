@@ -1,0 +1,29 @@
+# Overrides on top of detekt's default config (buildUponDefaultConfig = true).
+# Existing findings live in each module's detekt-baseline.xml; regenerate with
+# ./gradlew detektBaseline only when intentionally accepting current findings.
+
+naming:
+  FunctionNaming:
+    # Composables are PascalCase by convention.
+    ignoreAnnotated:
+      - 'Composable'
+
+complexity:
+  LongParameterList:
+    # Composables commonly take many parameters (state + callbacks + modifier).
+    ignoreAnnotated:
+      - 'Composable'
+  LongMethod:
+    ignoreAnnotated:
+      - 'Composable'
+
+style:
+  UnusedPrivateFunction:
+    # @Preview functions are only used by the IDE.
+    ignoreAnnotated:
+      - 'Preview'
+      - 'PreviewLightDark'
+
+# Jetpack Compose rules (io.nlopez.compose.rules:detekt).
+Compose:
+  active: true

@@ -1,0 +1,21 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>EmptyDefaultConstructor:HeaderInterceptor.kt:HeaderInterceptor</ID>
+    <ID>MagicNumber:ResponseExt.kt:401</ID>
+    <ID>MagicNumber:ResponseExt.kt:403</ID>
+    <ID>MagicNumber:ResponseExt.kt:404</ID>
+    <ID>NewLineAtEndOfFile:ConnectivityChecker.kt:com.andura.network.config.ConnectivityChecker.kt</ID>
+    <ID>NewLineAtEndOfFile:ConnectivityCheckerImpl.kt:com.andura.network.config.ConnectivityCheckerImpl.kt</ID>
+    <ID>NewLineAtEndOfFile:CoroutinesDispatcherProvider.kt:com.andura.network.config.CoroutinesDispatcherProvider.kt</ID>
+    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt:com.andura.network.ExampleUnitTest.kt</ID>
+    <ID>NewLineAtEndOfFile:HeaderInterceptor.kt:com.andura.network.interceptors.HeaderInterceptor.kt</ID>
+    <ID>NewLineAtEndOfFile:NetworkModule.kt:com.andura.network.di.NetworkModule.kt</ID>
+    <ID>NewLineAtEndOfFile:ResponseExt.kt:com.andura.network.extension.ResponseExt.kt</ID>
+    <ID>NewLineAtEndOfFile:ResponseResult.kt:com.andura.network.model.ResponseResult.kt</ID>
+    <ID>NewLineAtEndOfFile:UnifiedURLByEnvironment.kt:com.andura.network.config.UnifiedURLByEnvironment.kt</ID>
+    <ID>SwallowedException:ResponseExt.kt:e: JSONException</ID>
+    <ID>WildcardImport:ExampleUnitTest.kt:import org.junit.Assert.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

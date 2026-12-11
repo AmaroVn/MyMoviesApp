@@ -58,7 +58,7 @@ class MovieToolbarTest {
     private fun bounds(description: String) =
         rule.onNodeWithContentDescription(description).getUnclippedBoundsInRoot()
 
-    private fun barBounds() = rule.onNodeWithTag(MovieToolbarTestTag).getUnclippedBoundsInRoot()
+    private fun barBounds() = rule.onNodeWithTag(MOVIE_TOOLBAR_TEST_TAG).getUnclippedBoundsInRoot()
 
     private fun titleBounds(text: String = title) =
         rule.onNodeWithText(text).getUnclippedBoundsInRoot()
@@ -142,7 +142,7 @@ class MovieToolbarTest {
             MovieAppTheme { MovieToolbar(Modifier.width(360.dp), onBackClick = {}) }
         }
 
-        rule.onNodeWithTag(MovieToolbarTestTag).assertHeightIsEqualTo(56.dp + statusBarHeight)
+        rule.onNodeWithTag(MOVIE_TOOLBAR_TEST_TAG).assertHeightIsEqualTo(56.dp + statusBarHeight)
     }
 
     @Test
@@ -174,7 +174,7 @@ class MovieToolbarTest {
             MovieAppTheme(darkTheme = true) { MovieToolbar(Modifier.width(360.dp), title = title) }
         }
 
-        val pixel = rule.onNodeWithTag(MovieToolbarTestTag).captureToImage().toPixelMap()[2, 2]
+        val pixel = rule.onNodeWithTag(MOVIE_TOOLBAR_TEST_TAG).captureToImage().toPixelMap()[2, 2]
         assertEquals(Color(0xFF0E0E10), pixel)
     }
 

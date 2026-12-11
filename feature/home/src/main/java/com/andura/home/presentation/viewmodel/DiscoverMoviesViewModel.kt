@@ -23,7 +23,7 @@ import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
 
 @KoinViewModel
-class DiscoverMoviesViewModel constructor(
+class DiscoverMoviesViewModel(
     private val fetchDiscoverMoviesUseCase: FetchDiscoverMoviesUseCase
 ) : ViewModel() {
     private val _viewState: MutableStateFlow<HomeViewState> =

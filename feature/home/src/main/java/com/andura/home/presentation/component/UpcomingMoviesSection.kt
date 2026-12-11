@@ -23,11 +23,11 @@ import kotlinx.collections.immutable.ImmutableList
 
 @Composable
 fun UpcomingMoviesSection(
-    modifier: Modifier = Modifier,
     movies: ImmutableList<Movie>,
     onSeeAllClick: () -> Unit,
     onMovieClick: (Movie) -> Unit,
     onSaveMovieClick: (Movie) -> Unit,
+    modifier: Modifier = Modifier,
     isLoading: Boolean = false,
 ) {
     Column(

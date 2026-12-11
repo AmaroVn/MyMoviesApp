@@ -2,20 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>MagicNumber:MovieResponse.kt:18</ID>
-    <ID>MagicNumber:MovieResponse.kt:28</ID>
-    <ID>MagicNumber:MovieResponse.kt:878</ID>
-    <ID>MaxLineLength:MovieResponse.kt:overview = "After a deadly earthquake turns Seoul into a lawless badland, a fearless huntsman springs into action to rescue a teenager abducted by a mad doctor."</ID>
-    <ID>NewLineAtEndOfFile:DatesResponse.kt:com.andura.data.movie.models.DatesResponse.kt</ID>
-    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt:com.andura.data.movie.ExampleUnitTest.kt</ID>
-    <ID>NewLineAtEndOfFile:MovieAPI.kt:com.andura.data.movie.api.MovieAPI.kt</ID>
-    <ID>NewLineAtEndOfFile:MoviePagingSource.kt:com.andura.data.movie.api.MoviePagingSource.kt</ID>
-    <ID>NewLineAtEndOfFile:MovieRemoteDataSource.kt:com.andura.data.movie.repository.MovieRemoteDataSource.kt</ID>
-    <ID>NewLineAtEndOfFile:MovieRemoteDataSourceImpl.kt:com.andura.data.movie.repository.MovieRemoteDataSourceImpl.kt</ID>
-    <ID>NewLineAtEndOfFile:MovieResponse.kt:com.andura.data.movie.models.MovieResponse.kt</ID>
-    <ID>NewLineAtEndOfFile:MoviesResponseExt.kt:com.andura.data.movie.extensions.MoviesResponseExt.kt</ID>
-    <ID>RedundantConstructorKeyword:MovieRemoteDataSourceImpl.kt:MovieRemoteDataSourceImpl</ID>
     <ID>TooGenericExceptionCaught:MoviePagingSource.kt:MoviePagingSource$e: Exception</ID>
-    <ID>WildcardImport:ExampleUnitTest.kt:import org.junit.Assert.*</ID>
   </CurrentIssues>
 </SmellBaseline>

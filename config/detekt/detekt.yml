@@ -27,3 +27,6 @@ style:
 # Jetpack Compose rules (io.nlopez.compose.rules:detekt).
 Compose:
   active: true
+  CompositionLocalAllowlist:
+    # Design-system theme tokens (read through MovieAppTheme) and the list-detail pane flag.
+    allowedCompositionLocals: LocalColors,LocalDimens,LocalTypography,LocalInDetailPane

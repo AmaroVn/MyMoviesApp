@@ -1,6 +1,6 @@
 package com.andura.movie.list.presentation.viewmodel
 
-import SearchMovieUiModel
+import com.andura.designsystem.search.SearchMovieUiModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.CombinedLoadStates

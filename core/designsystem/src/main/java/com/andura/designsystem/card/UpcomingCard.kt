@@ -53,7 +53,7 @@ fun UpcomingMovieCard(
             .width(220.dp)
             .height(320.dp)
             .clickable { onCardClick() }
-            .shimmer(cornerRadius = 16.dp, isLoading = isLoading)
+            .shimmer(isLoading = isLoading, cornerRadius = 16.dp)
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             AsyncImage(
@@ -126,7 +126,7 @@ fun UpcomingMovieCard(
 
 @Preview
 @Composable
-fun UpcomingMovieCardPreview() {
+private fun UpcomingMovieCardPreview() {
     MovieAppTheme {
         UpcomingMovieCard(
             title = "Title",

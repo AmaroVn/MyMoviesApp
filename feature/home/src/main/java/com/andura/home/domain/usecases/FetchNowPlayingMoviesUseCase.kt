@@ -10,7 +10,7 @@ fun interface FetchNowPlayingMoviesUseCase {
 }
 
 @Factory
-class FetchNowPlayingMoviesUseCaseImpl constructor(
+class FetchNowPlayingMoviesUseCaseImpl(
     private val repository: HomeRepository
 ): FetchNowPlayingMoviesUseCase {
     override suspend fun invoke(): ResponseResult<List<Movie>> {

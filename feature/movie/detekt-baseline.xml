@@ -1,36 +1,5 @@
 <?xml version="1.0" ?>
 <SmellBaseline>
   <ManuallySuppressedIssues/>
-  <CurrentIssues>
-    <ID>LambdaParameterInRestartableEffect:MovieList.kt:onNavigate: (NavKey) -&gt; Unit = {}</ID>
-    <ID>MaxLineLength:MovieDetail.kt:contentDescription = if (isFavorite) "Remove from favorites" else "Add to favorites"</ID>
-    <ID>MaxLineLength:MovieDetail.kt:imageVector = if (isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder</ID>
-    <ID>MaxLineLength:ToggleFavoriteUseCase.kt:ToggleFavoriteUseCase$*</ID>
-    <ID>ModifierMissing:MovieList.kt:@Composable fun MovieListScreen</ID>
-    <ID>ModifierWithoutDefault:MovieList.kt:modifier: Modifier</ID>
-    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt:com.andura.movie.ExampleUnitTest.kt</ID>
-    <ID>NewLineAtEndOfFile:FetchBestsViewMoviesUseCase.kt:com.andura.movie.domain.usecases.FetchBestsViewMoviesUseCase.kt</ID>
-    <ID>NewLineAtEndOfFile:FetchDiscoverMoviesUseCase.kt:com.andura.movie.domain.usecases.FetchDiscoverMoviesUseCase.kt</ID>
-    <ID>NewLineAtEndOfFile:FetchMoviesWithPaginationUseCase.kt:com.andura.movie.domain.usecases.FetchMoviesWithPaginationUseCase.kt</ID>
-    <ID>NewLineAtEndOfFile:FetchNowPlayingMoviesUseCase.kt:com.andura.movie.domain.usecases.FetchNowPlayingMoviesUseCase.kt</ID>
-    <ID>NewLineAtEndOfFile:FetchUpcomingMoviesUseCase.kt:com.andura.movie.domain.usecases.FetchUpcomingMoviesUseCase.kt</ID>
-    <ID>NewLineAtEndOfFile:FetchUpcomingMoviesUseCaseImpl.kt:com.andura.movie.domain.usecases.FetchUpcomingMoviesUseCaseImpl.kt</ID>
-    <ID>NewLineAtEndOfFile:MovieListAction.kt:com.andura.movie.list.presentation.MovieListAction.kt</ID>
-    <ID>NewLineAtEndOfFile:MovieListEvent.kt:com.andura.movie.list.presentation.MovieListEvent.kt</ID>
-    <ID>NewLineAtEndOfFile:MovieListViewState.kt:com.andura.movie.list.presentation.MovieListViewState.kt</ID>
-    <ID>NewLineAtEndOfFile:MovieModule.kt:com.andura.movie.di.MovieModule.kt</ID>
-    <ID>NewLineAtEndOfFile:MovieRepository.kt:com.andura.movie.domain.repository.MovieRepository.kt</ID>
-    <ID>ParameterNaming:MovieList.kt:onQueryChanged: (String) -&gt; Unit = {}</ID>
-    <ID>PreviewPublic:MovieDetail.kt:@Preview(name = "Movie detail") @Preview(name = "Movie detail (dark)", uiMode = Configuration.UI_MODE_NIGHT_YES) @Composable fun UpcomingMovieCardPreview</ID>
-    <ID>RedundantConstructorKeyword:FetchBestsViewMoviesUseCase.kt:FetchBestsViewMoviesUseCaseImpl</ID>
-    <ID>RedundantConstructorKeyword:FetchDiscoverMoviesUseCase.kt:FetchDiscoverMoviesUseCaseImpl</ID>
-    <ID>RedundantConstructorKeyword:FetchNowPlayingMoviesUseCase.kt:FetchNowPlayingMoviesUseCaseImpl</ID>
-    <ID>RedundantConstructorKeyword:FetchUpcomingMoviesUseCaseImpl.kt:FetchUpcomingMoviesUseCaseImpl</ID>
-    <ID>RedundantConstructorKeyword:HomeRepositoryImpl.kt:HomeRepositoryImpl</ID>
-    <ID>ViewModelForwarding:MovieList.kt:ObserverEvents(movieListViewModel, onNavigate)</ID>
-    <ID>WildcardImport:ExampleUnitTest.kt:import org.junit.Assert.*</ID>
-    <ID>WildcardImport:MovieDetail.kt:import androidx.compose.foundation.layout.*</ID>
-    <ID>WildcardImport:MovieDetail.kt:import androidx.compose.material3.*</ID>
-    <ID>WildcardImport:MovieDetail.kt:import androidx.compose.runtime.*</ID>
-  </CurrentIssues>
+  <CurrentIssues/>
 </SmellBaseline>

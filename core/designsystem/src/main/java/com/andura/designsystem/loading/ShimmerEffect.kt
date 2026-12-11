@@ -58,19 +58,23 @@ fun Modifier.shimmer(cornerRadius: Dp = 0.dp): Modifier {
 }
 
 @Composable
-fun Modifier.shimmer(cornerRadius: Dp = 0.dp, isLoading: Boolean): Modifier {
+fun Modifier.shimmer(isLoading: Boolean, cornerRadius: Dp = 0.dp): Modifier {
     return if (isLoading) this.shimmer(cornerRadius = cornerRadius) else this
 }
 
 @Composable
-fun ShimmerItem(isLoading: Boolean, content: @Composable () -> Unit) {
-    Box(modifier = Modifier.shimmer(0.dp, isLoading)) {
+fun ShimmerItem(
+    isLoading: Boolean,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    Box(modifier = modifier.shimmer(isLoading = isLoading)) {
         if (!isLoading) content()
     }
 }
 
 @Preview(showBackground = true)
 @Composable
-fun LoadingStatePreview() {
+private fun LoadingStatePreview() {
     Box(modifier = Modifier.fillMaxSize().shimmer(12.dp))
 }

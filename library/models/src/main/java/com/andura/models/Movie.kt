@@ -22,15 +22,21 @@ data class Movie(
     companion object
 }
 
+// TMDB genre ids used by the mock.
+private const val MOCK_GENRE_SCIENCE_FICTION = 878
+private const val MOCK_GENRE_ACTION = 28
+private const val MOCK_GENRE_DRAMA = 18
+
 fun Movie.Companion.mock() =
     Movie(
         adult = false,
         backdropPath = "/pWsD91G2R1Da3AKM3ymr3UoIfRb.jpg",
-        genreIds = listOf(878, 28, 18),
+        genreIds = listOf(MOCK_GENRE_SCIENCE_FICTION, MOCK_GENRE_ACTION, MOCK_GENRE_DRAMA),
         id = 933131,
         originalLanguage = "ko",
         originalTitle = "황야",
-        overview = "After a deadly earthquake turns Seoul into a lawless badland, a fearless huntsman springs into action to rescue a teenager abducted by a mad doctor.",
+        overview = "After a deadly earthquake turns Seoul into a lawless badland, " +
+            "a fearless huntsman springs into action to rescue a teenager abducted by a mad doctor.",
         popularity = 1924.206,
         posterPath = "https://image.tmdb.org/t/p/w200/zVMyvNowgbsBAL6O6esWfRpAcOb.jpg",
         releaseDate = "2024-01-26",

@@ -85,7 +85,7 @@ fun MovieSearchBar(
 }
 
 @Composable
-fun SearchBarSample() {
+private fun SearchBarSample() {
     var searchQuery by remember { mutableStateOf("") }
 
     MovieSearchBar(
@@ -99,6 +99,6 @@ fun SearchBarSample() {
 
 @Preview(showBackground = true)
 @Composable
-fun MovieSearchBarPreview() {
+private fun MovieSearchBarPreview() {
     SearchBarSample()
 }

@@ -17,7 +17,8 @@ class ListDetailPanesTest {
     private val detail = NavEntry<Any>("detail", metadata = detailPane()) {}
 
     private val listKey = MovieNav.MovieList("BEST_MOVIES")
-    private fun movie(title: String) = MovieNav.MovieDetail(title, "", "", "", "", "", Movie(id = title.hashCode(), title = title))
+    private fun movie(title: String) =
+        MovieNav.MovieDetail(title, "", "", "", "", "", Movie(id = title.hashCode(), title = title))
     private val d1 = movie("Dune")
     private val d2 = movie("Alien")
 

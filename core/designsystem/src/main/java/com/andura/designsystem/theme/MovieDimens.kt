@@ -7,6 +7,8 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+private const val LETTER_SPACING_TIGHT = -0.01f
+
 @Immutable
 data class MovieDimens(
     // Edge Radius
@@ -41,7 +43,7 @@ data class MovieDimens(
     val lineHeightXl: TextUnit = 40.sp,
 
     // LetterSpacing
-    val letterSpacingS: TextUnit = (-0.01).sp,
+    val letterSpacingS: TextUnit = LETTER_SPACING_TIGHT.sp,
     val letterSpacingM: TextUnit = 0.00.sp,
     val letterSpacingL: TextUnit = 0.02.sp,
 )

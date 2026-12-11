@@ -6,7 +6,7 @@ import com.andura.network.model.ResponseResult
 import org.koin.core.annotation.Factory
 
 @Factory
-class FetchUpcomingMoviesUseCaseImpl constructor(
+class FetchUpcomingMoviesUseCaseImpl(
     private val repository: MovieRepository
 ): FetchUpcomingMoviesUseCase {
     override suspend fun invoke(): ResponseResult<List<Movie>> {

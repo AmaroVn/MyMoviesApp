@@ -8,7 +8,7 @@ import com.andura.network.model.ResponseResult
 import org.koin.core.annotation.Factory
 
 @Factory
-class HomeRepositoryImpl constructor(
+class HomeRepositoryImpl(
     private val remoteDataSource: MovieRemoteDataSource,
     private val localDataSource: MovieLocalDataSource,
 ): HomeRepository {

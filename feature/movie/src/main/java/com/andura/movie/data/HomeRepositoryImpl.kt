@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.map
 import org.koin.core.annotation.Factory
 
 @Factory
-class HomeRepositoryImpl constructor(
+class HomeRepositoryImpl(
     private val remoteDataSource: MovieRemoteDataSource,
     private val localDataSource: MovieLocalDataSource,
 ): MovieRepository {

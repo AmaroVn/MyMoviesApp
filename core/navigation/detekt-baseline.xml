@@ -1,11 +1,5 @@
 <?xml version="1.0" ?>
 <SmellBaseline>
   <ManuallySuppressedIssues/>
-  <CurrentIssues>
-    <ID>EmptyClassBlock:MovieNav.kt:MovieNav.MovieList${ }</ID>
-    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt:com.andura.navigation.ExampleUnitTest.kt</ID>
-    <ID>NewLineAtEndOfFile:HomeNav.kt:com.andura.navigation.keys.home.HomeNav.kt</ID>
-    <ID>NewLineAtEndOfFile:MovieNav.kt:com.andura.navigation.keys.movie.MovieNav.kt</ID>
-    <ID>WildcardImport:ExampleUnitTest.kt:import org.junit.Assert.*</ID>
-  </CurrentIssues>
+  <CurrentIssues/>
 </SmellBaseline>

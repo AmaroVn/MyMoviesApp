@@ -24,12 +24,15 @@ data class ListDetailPanes<T : Any>(val list: NavEntry<T>, val detail: NavEntry<
  * detail sitting directly on top of it. Anything else (e.g. a detail opened from Home) is not split.
  */
 fun <T : Any> selectListDetailPanes(entries: List<NavEntry<T>>, isWide: Boolean): ListDetailPanes<T>? {
-    if (!isWide) return null
-    val top = entries.lastOrNull() ?: return null
-    if (top.metadata.contains(ListPaneKey)) return ListDetailPanes(list = top, detail = null)
-    if (!top.metadata.contains(DetailPaneKey)) return null
-    val below = entries.getOrNull(entries.lastIndex - 1) ?: return null
-    return if (below.metadata.contains(ListPaneKey)) ListDetailPanes(list = below, detail = top) else null
+    val top = entries.lastOrNull()
+    val below = entries.getOrNull(entries.lastIndex - 1)
+    return when {
+        !isWide || top == null -> null
+        top.metadata.contains(ListPaneKey) -> ListDetailPanes(list = top, detail = null)
+        top.metadata.contains(DetailPaneKey) && below != null && below.metadata.contains(ListPaneKey) ->
+            ListDetailPanes(list = below, detail = top)
+        else -> null
+    }
 }
 
 /**

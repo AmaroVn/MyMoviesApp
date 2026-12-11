@@ -23,12 +23,12 @@ import kotlinx.collections.immutable.ImmutableList
 
 @Composable
 fun MoviesSection(
-    title: String = "",
     movies: ImmutableList<Movie>,
     onSeeAllClick: () -> Unit,
     onMovieClick: (Movie) -> Unit,
+    modifier: Modifier = Modifier,
+    title: String = "",
     isLoading: Boolean = false,
-    modifier: Modifier = Modifier
 ) {
     Column(
         modifier = modifier.fillMaxWidth()

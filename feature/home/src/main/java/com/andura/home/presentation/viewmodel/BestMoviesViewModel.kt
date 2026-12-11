@@ -18,7 +18,7 @@ import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
 
 @KoinViewModel
-class BestMoviesViewModel constructor(
+class BestMoviesViewModel(
     private val fetchBestsViewMoviesUseCase: FetchBestsViewMoviesUseCase
 ) : ViewModel() {
     private val _viewState: MutableStateFlow<HomeViewState> =

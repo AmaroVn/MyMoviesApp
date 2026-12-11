@@ -1,13 +1,5 @@
 <?xml version="1.0" ?>
 <SmellBaseline>
   <ManuallySuppressedIssues/>
-  <CurrentIssues>
-    <ID>MagicNumber:Movie.kt:18</ID>
-    <ID>MagicNumber:Movie.kt:28</ID>
-    <ID>MagicNumber:Movie.kt:878</ID>
-    <ID>MaxLineLength:Movie.kt:overview = "After a deadly earthquake turns Seoul into a lawless badland, a fearless huntsman springs into action to rescue a teenager abducted by a mad doctor."</ID>
-    <ID>NewLineAtEndOfFile:ExampleUnitTest.kt:com.andura.models.ExampleUnitTest.kt</ID>
-    <ID>NewLineAtEndOfFile:Movie.kt:com.andura.models.Movie.kt</ID>
-    <ID>WildcardImport:ExampleUnitTest.kt:import org.junit.Assert.*</ID>
-  </CurrentIssues>
+  <CurrentIssues/>
 </SmellBaseline>

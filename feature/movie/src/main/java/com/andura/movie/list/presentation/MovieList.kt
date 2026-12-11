@@ -7,6 +7,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -16,16 +17,22 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import com.andura.designsystem.toolbar.MovieToolbar
 import com.andura.movie.list.presentation.viewmodel.MovieListViewModel
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.launch
 
 @Composable
 fun MovieListScreen(
     movieListViewModel: MovieListViewModel,
     featureName: String,
     onBackClick: () -> Unit,
+    modifier: Modifier = Modifier,
     onNavigate: (NavKey) -> Unit = {}
 ) {
-    ObserverEvents(movieListViewModel, onNavigate)
+    // The effect below outlives recompositions, so always call the latest callback.
+    val currentOnNavigate by rememberUpdatedState(onNavigate)
+    LaunchedEffect(Unit) {
+        movieListViewModel.event.collectLatest { event ->
+            handleEvents(event, currentOnNavigate)
+        }
+    }
 
     val searchQuery by movieListViewModel.searchQuery.collectAsStateWithLifecycle()
     val isRefreshing by movieListViewModel.isRefreshing.collectAsStateWithLifecycle()
@@ -34,7 +41,7 @@ fun MovieListScreen(
     val movies: LazyPagingItems<MovieListItem> = movieListViewModel.filteredMovies.collectAsLazyPagingItems()
 
     Scaffold(
-        modifier = Modifier,
+        modifier = modifier,
         topBar = {
             MovieToolbar(
                 title = stringResource(featureTitleRes(featureName)),
@@ -48,7 +55,7 @@ fun MovieListScreen(
                 searchQuery = searchQuery,
                 isRefreshing = isRefreshing,
                 isLoadingMore = isLoadingMore,
-                onQueryChanged = { query -> movieListViewModel.onQueryChanged(query) },
+                onQueryChange = { query -> movieListViewModel.onQueryChanged(query) },
                 onRefresh = { movieListViewModel.refresh(featureName) },
                 onMovieClick = { movie -> movieListViewModel.handleMovieClick(movie) }
             )
@@ -64,20 +71,6 @@ fun MovieListScreen(
     }
 }
 
-@Composable
-private fun ObserverEvents(
-    movieListViewModel: MovieListViewModel,
-    onNavigate: (NavKey) -> Unit = {}
-) {
-    LaunchedEffect(Unit) {
-        launch {
-            movieListViewModel.event.collectLatest { event ->
-                handleEvents(event, onNavigate)
-            }
-        }
-    }
-}
-
 private fun handleEvents(event: MovieListEvent, onNavigate: (NavKey) -> Unit) {
     when(event) {
         is MovieListEvent.Navigate -> {
@@ -88,12 +81,12 @@ private fun handleEvents(event: MovieListEvent, onNavigate: (NavKey) -> Unit) {
 
 @Composable
 fun Body(
-    modifier: Modifier,
     movies: LazyPagingItems<MovieListItem>,
     searchQuery: String,
+    modifier: Modifier = Modifier,
     isRefreshing: Boolean = false,
     isLoadingMore: Boolean = false,
-    onQueryChanged: (String) -> Unit = {},
+    onQueryChange: (String) -> Unit = {},
     onRefresh: () -> Unit = {},
     onMovieClick: (MovieListItem) -> Unit = {}
 ) {
@@ -106,7 +99,7 @@ fun Body(
             isRefreshing = isRefreshing,
             isLoadingMore = isLoadingMore,
             onQueryChange = { query ->
-                onQueryChanged(query)
+                onQueryChange(query)
             },
             onRefresh = { onRefresh() },
             onMovieClick = { movie ->

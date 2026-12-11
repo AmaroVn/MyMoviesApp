@@ -22,7 +22,7 @@ import kotlinx.coroutines.launch
 import org.koin.android.annotation.KoinViewModel
 
 @KoinViewModel
-class UpcomingMoviesViewModel constructor(
+class UpcomingMoviesViewModel(
     private val fetchUpcomingMoviesUseCase: FetchUpcomingMoviesUseCase
 ): ViewModel() {
 

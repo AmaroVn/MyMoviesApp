@@ -8,8 +8,8 @@ import kotlinx.serialization.Serializable
 sealed interface  MovieNav: NavKey {
     @Serializable data class MovieList(
         val feature: String
-    ) : MovieNav {
-    }
+    ) : MovieNav
+
     @Serializable data class MovieDetail(
         val title: String,
         val rating: String,

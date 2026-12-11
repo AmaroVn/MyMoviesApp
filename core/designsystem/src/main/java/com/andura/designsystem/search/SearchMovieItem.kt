@@ -1,5 +1,15 @@
+package com.andura.designsystem.search
+
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -15,15 +25,6 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.andura.designsystem.loading.shimmer
 import com.andura.designsystem.theme.MovieAppTheme
-
-data class SearchMovieUiModel(
-    val id: Int,
-    val title: String,
-    val genre: String,
-    val releaseDate: String,
-    val posterUrl: String,
-    val description: String = ""
-)
 
 @Composable
 fun SearchMovieItem(
@@ -46,7 +47,7 @@ fun SearchMovieItem(
             modifier = Modifier
                 .width(80.dp)
                 .height(110.dp)
-                .shimmer(20.dp, isLoading)
+                .shimmer(isLoading = isLoading, cornerRadius = 20.dp)
         ) {
             AsyncImage(
                 model = movie.posterUrl,
@@ -64,7 +65,7 @@ fun SearchMovieItem(
             verticalArrangement = Arrangement.Center
         ) {
             Text(
-                modifier = Modifier.shimmer(20.dp, isLoading),
+                modifier = Modifier.shimmer(isLoading = isLoading, cornerRadius = 20.dp),
                 text = movie.title,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
@@ -86,7 +87,7 @@ fun SearchMovieItem(
             Spacer(modifier = Modifier.height(4.dp))
 
             Text(
-                modifier = Modifier.shimmer(20.dp, isLoading),
+                modifier = Modifier.shimmer(isLoading = isLoading, cornerRadius = 20.dp),
                 text = movie.releaseDate,
                 fontSize = 14.sp,
                 color = MovieAppTheme.colors.textSecondary,

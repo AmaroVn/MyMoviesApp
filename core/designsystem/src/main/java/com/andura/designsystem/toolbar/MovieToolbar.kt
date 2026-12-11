@@ -27,9 +27,9 @@ import com.andura.designsystem.theme.MovieAppTheme
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
-const val MovieToolbarTestTag = "MovieToolbar"
+const val MOVIE_TOOLBAR_TEST_TAG = "MovieToolbar"
 
-private const val MaxToolbarActions = 2
+private const val MAX_TOOLBAR_ACTIONS = 2
 private val ToolbarHeight = 56.dp
 
 /**
@@ -46,14 +46,14 @@ fun MovieToolbar(
     onBackClick: (() -> Unit)? = null,
     actions: ImmutableList<ToolbarAction> = persistentListOf()
 ) {
-    require(actions.size <= MaxToolbarActions) {
-        "MovieToolbar supports at most $MaxToolbarActions actions, got ${actions.size}"
+    require(actions.size <= MAX_TOOLBAR_ACTIONS) {
+        "MovieToolbar supports at most $MAX_TOOLBAR_ACTIONS actions, got ${actions.size}"
     }
     val dimens = MovieAppTheme.dimens
 
     Layout(
         modifier = modifier
-            .testTag(MovieToolbarTestTag)
+            .testTag(MOVIE_TOOLBAR_TEST_TAG)
             .background(MovieAppTheme.colors.surface)
             .statusBarsPadding()
             .height(ToolbarHeight)

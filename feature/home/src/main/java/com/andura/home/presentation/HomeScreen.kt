@@ -11,6 +11,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -21,7 +23,9 @@ import com.andura.designsystem.theme.MovieAppTheme
 import com.andura.designsystem.toolbar.MovieToolbar
 import com.andura.designsystem.toolbar.ToolbarAction
 import com.andura.home.R
+import com.andura.home.presentation.component.MovieLoadingState
 import com.andura.home.presentation.component.MoviesSection
+import com.andura.home.presentation.component.UpcomingLoadingState
 import com.andura.home.presentation.component.UpcomingMoviesSection
 import com.andura.home.presentation.viewmodel.BestMoviesViewModel
 import com.andura.home.presentation.viewmodel.DiscoverMoviesViewModel
@@ -44,15 +48,33 @@ fun HomeScreen(
     bestMoviesViewModel: BestMoviesViewModel,
     nowPlayingMoviesViewModel: NowPlayingMoviesViewModel,
     discoverMoviesViewModel: DiscoverMoviesViewModel,
+    modifier: Modifier = Modifier,
     onNavigate: (NavKey) -> Unit = {}
 ) {
-    ObserverEvents(
-        favoriteMoviesViewModel,
-        upcomingMoviesViewModel,
-        nowPlayingMoviesViewModel,
-        discoverMoviesViewModel,
-        onNavigate
-    )
+    // The effect below outlives recompositions, so always call the latest callback.
+    val currentOnNavigate by rememberUpdatedState(onNavigate)
+    LaunchedEffect(Unit) {
+        launch {
+            favoriteMoviesViewModel.event.collectLatest { event ->
+                handleEvents(event, currentOnNavigate)
+            }
+        }
+        launch {
+            upcomingMoviesViewModel.event.collectLatest { event ->
+                handleEvents(event, currentOnNavigate)
+            }
+        }
+        launch {
+            nowPlayingMoviesViewModel.event.collectLatest { event ->
+                handleEvents(event, currentOnNavigate)
+            }
+        }
+        launch {
+            discoverMoviesViewModel.event.collectLatest { event ->
+                handleEvents(event, currentOnNavigate)
+            }
+        }
+    }
     val favoriteMovies = favoriteMoviesViewModel.viewState.collectAsState()
     val upcomingMoviesViewState = upcomingMoviesViewModel.viewState.collectAsState()
     val bestMoviesViewState = bestMoviesViewModel.viewState.collectAsState()
@@ -60,7 +82,7 @@ fun HomeScreen(
     val discoverMoviesViewState = discoverMoviesViewModel.viewState.collectAsState()
 
     Scaffold(
-        modifier = Modifier,
+        modifier = modifier,
         topBar = {
             val settingsLabel = stringResource(R.string.home_settings)
             MovieToolbar(
@@ -124,38 +146,6 @@ fun HomeScreen(
     }
 }
 
-@Composable
-private fun ObserverEvents(
-    favoriteMoviesViewModel: FavoriteMoviesViewModel,
-    upcomingMoviesViewModel: UpcomingMoviesViewModel,
-    nowPlayingMoviesViewModel: NowPlayingMoviesViewModel,
-    discoverMoviesViewModel: DiscoverMoviesViewModel,
-    onNavigate: (NavKey) -> Unit = {}
-) {
-    LaunchedEffect(Unit) {
-        launch {
-            favoriteMoviesViewModel.event.collectLatest { event ->
-                handleEvents(event, onNavigate)
-            }
-        }
-        launch {
-            upcomingMoviesViewModel.event.collectLatest { event ->
-                handleEvents(event, onNavigate)
-            }
-        }
-        launch {
-            nowPlayingMoviesViewModel.event.collectLatest { event ->
-                handleEvents(event, onNavigate)
-            }
-        }
-        launch {
-            discoverMoviesViewModel.event.collectLatest { event ->
-                handleEvents(event, onNavigate)
-            }
-        }
-    }
-}
-
 private fun handleEvents(event: HomeViewEvent, onNavigate: (NavKey) -> Unit) {
     when(event) {
         is HomeViewEvent.Navigate -> {
@@ -166,13 +156,13 @@ private fun handleEvents(event: HomeViewEvent, onNavigate: (NavKey) -> Unit) {
 
 @Composable
 fun Body(
-    modifier: Modifier,
-    favoriteMovies: ImmutableList<Movie> = persistentListOf(),
-    onFavoriteMovieClick: (Movie) -> Unit = {},
-    onSeeAllFavoritesClick: () -> Unit = {},
     upcomingMoviesViewState: HomeViewState,
     nowPlayingMoviesViewState: HomeViewState,
     discoverMoviesViewState: HomeViewState,
+    modifier: Modifier = Modifier,
+    favoriteMovies: ImmutableList<Movie> = persistentListOf(),
+    onFavoriteMovieClick: (Movie) -> Unit = {},
+    onSeeAllFavoritesClick: () -> Unit = {},
     onUpcomingMovieClick: (Movie) -> Unit = {},
     onNowPlayingMovieClick: (Movie) -> Unit = {},
     onDiscoverMovieClick: (Movie) -> Unit = {},
@@ -299,32 +289,6 @@ fun SetupBestMovies(bestMoviesViewState: HomeViewState) {
             MovieLoadingState("Best Movies")
         }
     }
-}
-
-@Composable
-fun UpcomingLoadingState() {
-    val mock = Movie.mock()
-    val mockedList = List(5) { mock }
-    UpcomingMoviesSection(
-        movies = mockedList.toImmutableList(),
-        onSeeAllClick = {},
-        onMovieClick = {},
-        onSaveMovieClick = {},
-        isLoading = true,
-    )
-}
-
-@Composable
-fun MovieLoadingState(title: String) {
-    val mock = Movie.mock()
-    val mockedList = List(5) { mock }
-    MoviesSection(
-        title  =title,
-        movies = mockedList.toImmutableList(),
-        onSeeAllClick = {},
-        onMovieClick = {},
-        isLoading = true,
-    )
 }
 
 @Preview(showBackground = true)

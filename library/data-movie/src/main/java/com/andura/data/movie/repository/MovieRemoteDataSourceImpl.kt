@@ -18,7 +18,7 @@ import kotlinx.coroutines.withContext
 import org.koin.core.annotation.Single
 
 @Single
-internal class MovieRemoteDataSourceImpl constructor(
+internal class MovieRemoteDataSourceImpl(
     private val movieAPI: MovieAPI,
     private val urlProvider: URLByEnvironment,
     private val coroutinesDispatcherProvider: CoroutinesDispatcherProvider

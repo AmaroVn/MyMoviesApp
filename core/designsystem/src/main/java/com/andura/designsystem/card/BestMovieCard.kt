@@ -40,8 +40,8 @@ fun BestMovieCard(
     rating: String,
     imageUrl: String,
     onCardClick: () -> Unit,
+    modifier: Modifier = Modifier,
     isLoading: Boolean = false,
-    modifier: Modifier = Modifier
 ) {
     Column(
         modifier = modifier
@@ -55,7 +55,7 @@ fun BestMovieCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(180.dp)
-                .shimmer(20.dp, isLoading)
+                .shimmer(isLoading = isLoading, cornerRadius = 20.dp)
         ) {
             Box(modifier = Modifier.fillMaxSize()) {
                 AsyncImage(
@@ -93,14 +93,15 @@ fun BestMovieCard(
     }
 }
 
-@Preview()
+@Preview
 @Composable
-fun BestMovieCardPreview() {
+private fun BestMovieCardPreview() {
     MovieAppTheme {
         BestMovieCard(
             title = "Title",
             rating = "8.5",
-            imageUrl = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvGsj6rt8Pgxb5aaYAv83Icy91iAgJiVOIfTgdBI6FLj-ckwKOR5qDV3_C&s=10",
+            imageUrl = "https://encrypted-tbn0.gstatic.com/images?" +
+                "q=tbn:ANd9GcRvGsj6rt8Pgxb5aaYAv83Icy91iAgJiVOIfTgdBI6FLj-ckwKOR5qDV3_C&s=10",
             onCardClick = {}
         )
     }

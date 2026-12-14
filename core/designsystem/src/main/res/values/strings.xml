@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_default_title">Something went wrong</string>
+    <string name="error_default_subtitle">We couldn\'t load this right now. Check your connection and try again.</string>
+    <string name="error_retry">Try again</string>
+    <string name="error_ok">OK</string>
+</resources>

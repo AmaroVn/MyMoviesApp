@@ -52,6 +52,10 @@ class MovieListViewModel(
     private val _searchQuery = MutableStateFlow("")
     val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
 
+    private val _pagingQuery = MutableStateFlow("")
+    /** The (debounced) query the current [filteredMovies] page data was built for. */
+    val pagingQuery: StateFlow<String> = _pagingQuery.asStateFlow()
+
     private val _isRefreshing = MutableStateFlow(false)
     val isRefreshing: StateFlow<Boolean> = _isRefreshing.asStateFlow()
 
@@ -71,6 +75,7 @@ class MovieListViewModel(
     ) { feature, query, _ ->
         feature to query
     }.flatMapLatest { (feature, query) ->
+        _pagingQuery.value = query
         if (feature.isNullOrBlank()) {
             flowOf(PagingData.empty())
         } else {

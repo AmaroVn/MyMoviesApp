@@ -30,4 +30,10 @@ class HomeErrorRuleTest {
     fun stillLoading_false() {
         assertFalse(shouldShowHomeError(e, e, l, emptyList()))
     }
+
+    @Test
+    fun favoritesNotLoadedYet_false() {
+        // Offline, rows can fail before the saved favorites are read; don't flash the error.
+        assertFalse(shouldShowHomeError(e, e, e, favorites = null))
+    }
 }

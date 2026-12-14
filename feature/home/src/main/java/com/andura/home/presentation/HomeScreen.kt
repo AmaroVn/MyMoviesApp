@@ -112,7 +112,7 @@ fun HomeScreen(
         content = { padding ->
             Body(
                 modifier = Modifier.padding(padding),
-                favoriteMovies = favoriteMovies.value,
+                favoriteMovies = favoriteMovies.value ?: persistentListOf(),
                 onFavoriteMovieClick = {
                     favoriteMoviesViewModel.dispatchAction(HomeViewAction.MovieClicked(it))
                 },
@@ -224,7 +224,7 @@ fun SetupUpcomingMovies(
 ) {
     when(upcomingMoviesViewState) {
         is HomeViewState.Content -> {
-            val upcomingMovies = remember { upcomingMoviesViewState.upcomingMovies }
+            val upcomingMovies = upcomingMoviesViewState.upcomingMovies
             UpcomingMoviesSection(
                 movies = upcomingMovies,
                 onSeeAllClick = {
@@ -250,7 +250,7 @@ fun SetupNowPlayingMovies(
 ) {
     when(nowPlayingMoviesViewState) {
         is HomeViewState.Content -> {
-            val nowPlayingViewState = remember { nowPlayingMoviesViewState.nowPlayingMovies }
+            val nowPlayingViewState = nowPlayingMoviesViewState.nowPlayingMovies
             MoviesSection(
                 title = "Now Playing",
                 movies = nowPlayingViewState,
@@ -276,7 +276,7 @@ fun SetupDiscoverMovies(
 ) {
     when(discoverMoviesViewState) {
         is HomeViewState.Content -> {
-            val discoverMovies = remember { discoverMoviesViewState.discoverMovies }
+            val discoverMovies = discoverMoviesViewState.discoverMovies
             MoviesSection(
                 title = "Discover Movies",
                 movies = discoverMovies,
@@ -300,7 +300,7 @@ fun SetupDiscoverMovies(
 fun SetupBestMovies(bestMoviesViewState: HomeViewState) {
     when(bestMoviesViewState) {
         is HomeViewState.Content -> {
-            val bestMovies = remember { bestMoviesViewState.bestMovies }
+            val bestMovies = bestMoviesViewState.bestMovies
             MoviesSection(
                 title = "Best Movies",
                 movies = bestMovies,

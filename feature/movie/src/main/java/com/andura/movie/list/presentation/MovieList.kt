@@ -8,7 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
@@ -47,13 +47,15 @@ fun MovieListScreen(
 
     val title = stringResource(featureTitleRes(featureName))
 
-    // The query whose results are on screen: updated each time a load finishes.
-    var loadedQuery by rememberSaveable { mutableStateOf<String?>(null) }
-    LaunchedEffect(movies.loadState.refresh) {
-        if (movies.loadState.refresh is LoadState.NotLoading) loadedQuery = searchQuery
+    // The query being loaded (after the search debounce), and the one whose results are on
+    // screen, recorded each time a load finishes.
+    val pagingQuery by movieListViewModel.pagingQuery.collectAsStateWithLifecycle()
+    var loadedQuery by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(movies.loadState) {
+        if (movies.loadState.refresh is LoadState.NotLoading) loadedQuery = pagingQuery
     }
 
-    if (isInitialLoadError(movies.loadState.refresh, movies.itemCount, searchQuery, loadedQuery)) {
+    if (isInitialLoadError(movies.loadState.refresh, movies.itemCount, pagingQuery, loadedQuery)) {
         MovieErrorScreen(
             modifier = modifier,
             toolbarTitle = title,

@@ -1,10 +1,10 @@
 package com.andura.network.extension
 
 import com.andura.network.model.ResponseResult
+import kotlinx.coroutines.CancellationException
 import org.json.JSONException
 import org.json.JSONObject
 import retrofit2.Response
-import java.io.IOException
 import java.net.HttpURLConnection.HTTP_FORBIDDEN
 import java.net.HttpURLConnection.HTTP_NOT_FOUND
 import java.net.HttpURLConnection.HTTP_UNAUTHORIZED
@@ -33,15 +33,18 @@ fun <T> Response<T>.getErrorFromResponse(): ResponseResult.Fail {
 }
 
 /**
- * Runs a Retrofit [call] and maps it with [handleResponse]. A network failure (no connection,
- * timeout, DNS) becomes [ResponseResult.Fail] instead of an exception, so callers only ever deal
- * with [ResponseResult].
+ * Runs a Retrofit [call] and maps it with [handleResponse]. Any failure (no connection, timeout,
+ * a malformed body such as a captive-portal page) becomes [ResponseResult.Fail] instead of an
+ * exception, so callers only ever deal with [ResponseResult]. Coroutine cancellation is rethrown.
  */
+@Suppress("TooGenericExceptionCaught") // Any failure must reach the caller as Fail, not crash.
 suspend fun <P, R> safeApiCall(
     call: suspend () -> Response<P>,
     mapper: (P) -> R
 ): ResponseResult<R> = try {
     call().handleResponse(mapper)
-} catch (e: IOException) {
+} catch (e: CancellationException) {
+    throw e
+} catch (e: Exception) {
     ResponseResult.Fail(e)
 }

@@ -45,7 +45,7 @@ class FavoriteMoviesViewModelTest {
     fun emptyUntilSomethingSaved() = runTest {
         val vm = viewModel()
         collect(vm)
-        assertTrue(vm.viewState.value.isEmpty())
+        assertTrue(vm.viewState.value!!.isEmpty())
     }
 
     @Test
@@ -62,7 +62,7 @@ class FavoriteMoviesViewModelTest {
         val vm = viewModel()
         collect(vm)
         saved.value = emptyList()
-        assertTrue(vm.viewState.value.isEmpty())
+        assertTrue(vm.viewState.value!!.isEmpty())
     }
 
     @Test
@@ -93,6 +93,6 @@ class FavoriteMoviesViewModelTest {
     fun readErrorShowsNoRow() = runTest {
         val vm = viewModel(flow { throw IllegalStateException("database unavailable") })
         collect(vm)
-        assertTrue(vm.viewState.value.isEmpty())
+        assertTrue(vm.viewState.value!!.isEmpty())
     }
 }

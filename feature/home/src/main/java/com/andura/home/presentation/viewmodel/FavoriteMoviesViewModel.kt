@@ -28,11 +28,12 @@ class FavoriteMoviesViewModel(
     observeFavorites: ObserveFavoriteMoviesUseCase,
 ) : ViewModel() {
 
-    val viewState: StateFlow<ImmutableList<Movie>> = observeFavorites()
+    /** Saved favorites, or `null` until they have been read for the first time. */
+    val viewState: StateFlow<ImmutableList<Movie>?> = observeFavorites()
         .map { it.toImmutableList() }
         // If favorites can't be read, show no row rather than crash home.
         .catch { emit(persistentListOf()) }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), persistentListOf())
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     private val _event = MutableSharedFlow<HomeViewEvent>()
     val event: SharedFlow<HomeViewEvent> = _event.asSharedFlow()

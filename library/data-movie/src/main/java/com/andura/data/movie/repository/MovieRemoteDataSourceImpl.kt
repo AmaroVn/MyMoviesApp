@@ -10,7 +10,7 @@ import com.andura.data.movie.extensions.toMovieList
 import com.andura.models.Movie
 import com.andura.network.config.CoroutinesDispatcherProvider
 import com.andura.network.config.URLByEnvironment
-import com.andura.network.extension.handleResponse
+import com.andura.network.extension.safeApiCall
 import com.andura.network.model.ResponseResult
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -25,8 +25,7 @@ internal class MovieRemoteDataSourceImpl(
 ): MovieRemoteDataSource {
     override suspend fun getNowPlayingMovies(): ResponseResult<List<Movie>> =
         withContext(coroutinesDispatcherProvider.io) {
-            movieAPI.getNowPlayingMovies()
-                .handleResponse {
+            safeApiCall({ movieAPI.getNowPlayingMovies() }) {
                     it.toMovieList(
                         urlProvider.getPosterURLbyEnvironment(),
                         urlProvider.getBackdropURLbyEnvironment()
@@ -36,8 +35,7 @@ internal class MovieRemoteDataSourceImpl(
 
     override suspend fun getUpcomingMovies(): ResponseResult<List<Movie>> =
         withContext(coroutinesDispatcherProvider.io) {
-            movieAPI.getUpcomingMovies()
-                .handleResponse {
+            safeApiCall({ movieAPI.getUpcomingMovies() }) {
                     it.toMovieList(
                         urlProvider.getPosterURLbyEnvironment(),
                         urlProvider.getBackdropURLbyEnvironment()
@@ -47,8 +45,7 @@ internal class MovieRemoteDataSourceImpl(
 
     override suspend fun getPopularMovies(): ResponseResult<List<Movie>> =
         withContext(coroutinesDispatcherProvider.io) {
-            movieAPI.getPopularMovies()
-                .handleResponse {
+            safeApiCall({ movieAPI.getPopularMovies() }) {
                     it.toMovieList(
                         urlProvider.getPosterURLbyEnvironment(),
                         urlProvider.getBackdropURLbyEnvironment()
@@ -58,8 +55,7 @@ internal class MovieRemoteDataSourceImpl(
 
     override suspend fun getDiscoverMovies(): ResponseResult<List<Movie>> =
         withContext(coroutinesDispatcherProvider.io) {
-            movieAPI.getDiscoverMovies()
-                .handleResponse {
+            safeApiCall({ movieAPI.getDiscoverMovies() }) {
                     it.toMovieList(
                         urlProvider.getPosterURLbyEnvironment(),
                         urlProvider.getBackdropURLbyEnvironment()

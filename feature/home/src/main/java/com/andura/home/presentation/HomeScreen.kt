@@ -19,6 +19,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation3.runtime.NavKey
+import com.andura.designsystem.error.MovieErrorScreen
 import com.andura.designsystem.theme.MovieAppTheme
 import com.andura.designsystem.toolbar.MovieToolbar
 import com.andura.designsystem.toolbar.ToolbarAction
@@ -81,21 +82,37 @@ fun HomeScreen(
     val nowPlayingMoviesViewState = nowPlayingMoviesViewModel.viewState.collectAsState()
     val discoverMoviesViewState = discoverMoviesViewModel.viewState.collectAsState()
 
-    Scaffold(
+    val settingsLabel = stringResource(R.string.home_settings)
+    val toolbarActions = persistentListOf(
+        ToolbarAction(Icons.Default.Settings, settingsLabel) { onNavigate(SettingsNav.Settings) }
+    )
+    val showError = shouldShowHomeError(
+        upcoming = upcomingMoviesViewState.value,
+        nowPlaying = nowPlayingMoviesViewState.value,
+        discover = discoverMoviesViewState.value,
+        favorites = favoriteMovies.value
+    )
+
+    if (showError) {
+        MovieErrorScreen(
+            modifier = modifier,
+            toolbarTitle = appName(),
+            actions = toolbarActions,
+            onRetryClick = {
+                upcomingMoviesViewModel.loadData()
+                nowPlayingMoviesViewModel.loadData()
+                discoverMoviesViewModel.loadData()
+            }
+        )
+    } else Scaffold(
         modifier = modifier,
         topBar = {
-            val settingsLabel = stringResource(R.string.home_settings)
-            MovieToolbar(
-                title = appName(),
-                actions = persistentListOf(
-                    ToolbarAction(Icons.Default.Settings, settingsLabel) { onNavigate(SettingsNav.Settings) }
-                )
-            )
+            MovieToolbar(title = appName(), actions = toolbarActions)
         },
         content = { padding ->
             Body(
                 modifier = Modifier.padding(padding),
-                favoriteMovies = favoriteMovies.value,
+                favoriteMovies = favoriteMovies.value ?: persistentListOf(),
                 onFavoriteMovieClick = {
                     favoriteMoviesViewModel.dispatchAction(HomeViewAction.MovieClicked(it))
                 },
@@ -207,7 +224,7 @@ fun SetupUpcomingMovies(
 ) {
     when(upcomingMoviesViewState) {
         is HomeViewState.Content -> {
-            val upcomingMovies = remember { upcomingMoviesViewState.upcomingMovies }
+            val upcomingMovies = upcomingMoviesViewState.upcomingMovies
             UpcomingMoviesSection(
                 movies = upcomingMovies,
                 onSeeAllClick = {
@@ -220,6 +237,8 @@ fun SetupUpcomingMovies(
         HomeViewState.Loading -> {
             UpcomingLoadingState()
         }
+        // A failed row is hidden; the rest of the home still shows.
+        HomeViewState.Error -> Unit
     }
 }
 
@@ -231,7 +250,7 @@ fun SetupNowPlayingMovies(
 ) {
     when(nowPlayingMoviesViewState) {
         is HomeViewState.Content -> {
-            val nowPlayingViewState = remember { nowPlayingMoviesViewState.nowPlayingMovies }
+            val nowPlayingViewState = nowPlayingMoviesViewState.nowPlayingMovies
             MoviesSection(
                 title = "Now Playing",
                 movies = nowPlayingViewState,
@@ -244,6 +263,8 @@ fun SetupNowPlayingMovies(
         HomeViewState.Loading -> {
             MovieLoadingState("Now Playing")
         }
+        // A failed row is hidden; the rest of the home still shows.
+        HomeViewState.Error -> Unit
     }
 }
 
@@ -255,7 +276,7 @@ fun SetupDiscoverMovies(
 ) {
     when(discoverMoviesViewState) {
         is HomeViewState.Content -> {
-            val discoverMovies = remember { discoverMoviesViewState.discoverMovies }
+            val discoverMovies = discoverMoviesViewState.discoverMovies
             MoviesSection(
                 title = "Discover Movies",
                 movies = discoverMovies,
@@ -270,6 +291,8 @@ fun SetupDiscoverMovies(
         HomeViewState.Loading -> {
             MovieLoadingState("Discover Movies")
         }
+        // A failed row is hidden; the rest of the home still shows.
+        HomeViewState.Error -> Unit
     }
 }
 
@@ -277,7 +300,7 @@ fun SetupDiscoverMovies(
 fun SetupBestMovies(bestMoviesViewState: HomeViewState) {
     when(bestMoviesViewState) {
         is HomeViewState.Content -> {
-            val bestMovies = remember { bestMoviesViewState.bestMovies }
+            val bestMovies = bestMoviesViewState.bestMovies
             MoviesSection(
                 title = "Best Movies",
                 movies = bestMovies,
@@ -288,6 +311,8 @@ fun SetupBestMovies(bestMoviesViewState: HomeViewState) {
         HomeViewState.Loading -> {
             MovieLoadingState("Best Movies")
         }
+        // A failed row is hidden; the rest of the home still shows.
+        HomeViewState.Error -> Unit
     }
 }
 

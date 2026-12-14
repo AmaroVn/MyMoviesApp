@@ -13,15 +13,19 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import com.andura.designsystem.search.MovieSearchBar
 import com.andura.designsystem.theme.MovieAppTheme
+import com.andura.designsystem.R as DesignR
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -72,6 +76,25 @@ fun SearchScreen(
                             movie = item.ui,
                             onMovieClick = { onMovieClick(item) }
                         )
+                    }
+                }
+
+                // A later page failed: keep the list and offer a retry at the bottom.
+                if (movies.loadState.append is LoadState.Error) {
+                    item(key = "append_retry") {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 8.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            TextButton(onClick = { movies.retry() }) {
+                                Text(
+                                    text = stringResource(DesignR.string.error_retry),
+                                    color = MovieAppTheme.colors.secondary
+                                )
+                            }
+                        }
                     }
                 }
 

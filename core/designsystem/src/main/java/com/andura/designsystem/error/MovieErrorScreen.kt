@@ -16,6 +16,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CloudOff
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -36,6 +37,9 @@ import androidx.compose.ui.unit.dp
 import com.andura.designsystem.R
 import com.andura.designsystem.theme.MovieAppTheme
 import com.andura.designsystem.toolbar.MovieToolbar
+import com.andura.designsystem.toolbar.ToolbarAction
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 const val MOVIE_ERROR_ICON_TEST_TAG = "MovieErrorIcon"
 
@@ -51,6 +55,7 @@ private val ButtonMinHeight = 48.dp
  * @param icon decorative icon above the title; `null` shows none.
  * @param toolbarTitle optional title centered in the toolbar.
  * @param onBackClick shows the toolbar back button when not null.
+ * @param actions up to two toolbar icon buttons on the right (see [MovieToolbar]).
  * @param onRetryClick shows the filled retry button when not null.
  * @param onOkClick shows the outlined OK button when not null.
  */
@@ -62,6 +67,7 @@ fun MovieErrorScreen(
     subtitle: String = stringResource(R.string.error_default_subtitle),
     toolbarTitle: String? = null,
     onBackClick: (() -> Unit)? = null,
+    actions: ImmutableList<ToolbarAction> = persistentListOf(),
     onRetryClick: (() -> Unit)? = null,
     onOkClick: (() -> Unit)? = null,
     retryLabel: String = stringResource(R.string.error_retry),
@@ -75,7 +81,7 @@ fun MovieErrorScreen(
             // bar, even when there are no buttons.
             .navigationBarsPadding()
     ) {
-        MovieToolbar(title = toolbarTitle, onBackClick = onBackClick)
+        MovieToolbar(title = toolbarTitle, onBackClick = onBackClick, actions = actions)
         ErrorMessage(
             icon = icon,
             title = title,
@@ -230,4 +236,17 @@ private fun MovieErrorScreenRetryOnlyPreview() {
 @Composable
 private fun MovieErrorScreenNoButtonsPreview() {
     PreviewTheme { MovieErrorScreen(onBackClick = {}) }
+}
+
+@Preview(name = "With action")
+@Preview(name = "With action (dark)", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun MovieErrorScreenWithActionPreview() {
+    PreviewTheme {
+        MovieErrorScreen(
+            toolbarTitle = "MyMoviesApp",
+            actions = persistentListOf(ToolbarAction(Icons.Default.Settings, "Settings") {}),
+            onRetryClick = {}
+        )
+    }
 }

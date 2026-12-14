@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.andura.home.domain.usecases.FetchBestsViewMoviesUseCase
 import com.andura.home.presentation.HomeViewEvent
 import com.andura.home.presentation.HomeViewState
+import com.andura.home.presentation.failed
+import com.andura.home.presentation.reloading
 import com.andura.network.extension.onError
 import com.andura.network.extension.onSuccess
 import kotlinx.collections.immutable.toImmutableList
@@ -28,7 +30,7 @@ class BestMoviesViewModel(
     val event: SharedFlow<HomeViewEvent> = _event.asSharedFlow()
 
     fun loadData() {
-        _viewState.value = HomeViewState.Loading
+        _viewState.value = _viewState.value.reloading()
         viewModelScope.launch {
             fetchBestsViewMoviesUseCase()
                 .onSuccess {
@@ -36,7 +38,7 @@ class BestMoviesViewModel(
                         bestMovies = it.toImmutableList()
                     )
                 }.onError {
-
+                    _viewState.value = _viewState.value.failed()
                 }
         }
     }

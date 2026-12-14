@@ -6,6 +6,7 @@ import com.andura.data.movie.extensions.toMovieList
 import com.andura.models.Movie
 import com.andura.navigation.keys.movie.FeatureName
 import com.andura.network.config.URLByEnvironment
+import kotlinx.coroutines.CancellationException
 import retrofit2.HttpException
 
 internal class MoviePagingSource(
@@ -49,6 +50,8 @@ internal class MoviePagingSource(
                 // Non-2xx HTTP error code (404, 500, etc.)
                 LoadResult.Error(HttpException(response))
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             LoadResult.Error(e)
         }

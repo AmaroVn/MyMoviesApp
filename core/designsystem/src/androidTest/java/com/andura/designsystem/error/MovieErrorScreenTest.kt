@@ -1,5 +1,7 @@
 package com.andura.designsystem.error
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
@@ -13,6 +15,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.andura.designsystem.theme.MovieAppTheme
+import com.andura.designsystem.toolbar.ToolbarAction
+import kotlinx.collections.immutable.persistentListOf
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -164,5 +168,19 @@ class MovieErrorScreenTest {
 
         rule.onNodeWithText(defaultTitle)
             .assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+    }
+
+    @Test
+    fun toolbarAction_showsAndClicks() {
+        var clicks = 0
+        setScreen {
+            MovieErrorScreen(
+                actions = persistentListOf(ToolbarAction(Icons.Default.Settings, "Settings") { clicks++ })
+            )
+        }
+
+        rule.onNodeWithContentDescription("Settings").performClick()
+
+        assertEquals(1, clicks)
     }
 }

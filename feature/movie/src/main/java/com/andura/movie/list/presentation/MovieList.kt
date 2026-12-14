@@ -7,13 +7,18 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
+import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
+import com.andura.designsystem.error.MovieErrorScreen
 import com.andura.designsystem.toolbar.MovieToolbar
 import com.andura.movie.list.presentation.viewmodel.MovieListViewModel
 import kotlinx.coroutines.flow.collectLatest
@@ -40,13 +45,27 @@ fun MovieListScreen(
 
     val movies: LazyPagingItems<MovieListItem> = movieListViewModel.filteredMovies.collectAsLazyPagingItems()
 
-    Scaffold(
+    val title = stringResource(featureTitleRes(featureName))
+
+    // The query being loaded (after the search debounce), and the one whose results are on
+    // screen, recorded each time a load finishes.
+    val pagingQuery by movieListViewModel.pagingQuery.collectAsStateWithLifecycle()
+    var loadedQuery by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(movies.loadState) {
+        if (movies.loadState.refresh is LoadState.NotLoading) loadedQuery = pagingQuery
+    }
+
+    if (isInitialLoadError(movies.loadState.refresh, movies.itemCount, pagingQuery, loadedQuery)) {
+        MovieErrorScreen(
+            modifier = modifier,
+            toolbarTitle = title,
+            onBackClick = onBackClick,
+            onRetryClick = { movies.retry() }
+        )
+    } else Scaffold(
         modifier = modifier,
         topBar = {
-            MovieToolbar(
-                title = stringResource(featureTitleRes(featureName)),
-                onBackClick = onBackClick
-            )
+            MovieToolbar(title = title, onBackClick = onBackClick)
         },
         content = { padding ->
             Body(
@@ -70,6 +89,21 @@ fun MovieListScreen(
         movieListViewModel.loadData(featureName)
     }
 }
+
+/**
+ * Whether the list's first page failed, so the whole list is replaced by the error screen.
+ *
+ * Paging keeps the previous items on screen while a new load runs, so visible items don't mean
+ * the failed load had any: they may belong to an older search. The error screen shows when
+ * nothing is shown, or when what's shown was loaded for a different query ([loadedQuery]). A
+ * failed pull-to-refresh of the same query keeps its items.
+ */
+internal fun isInitialLoadError(
+    refresh: LoadState,
+    itemCount: Int,
+    searchQuery: String,
+    loadedQuery: String?
+): Boolean = refresh is LoadState.Error && (itemCount == 0 || loadedQuery != searchQuery)
 
 private fun handleEvents(event: MovieListEvent, onNavigate: (NavKey) -> Unit) {
     when(event) {

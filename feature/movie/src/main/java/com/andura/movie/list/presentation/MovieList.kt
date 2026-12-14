@@ -7,6 +7,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -44,7 +47,13 @@ fun MovieListScreen(
 
     val title = stringResource(featureTitleRes(featureName))
 
-    if (isInitialLoadError(movies.loadState.refresh, movies.itemCount)) {
+    // The query whose results are on screen: updated each time a load finishes.
+    var loadedQuery by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(movies.loadState.refresh) {
+        if (movies.loadState.refresh is LoadState.NotLoading) loadedQuery = searchQuery
+    }
+
+    if (isInitialLoadError(movies.loadState.refresh, movies.itemCount, searchQuery, loadedQuery)) {
         MovieErrorScreen(
             modifier = modifier,
             toolbarTitle = title,
@@ -80,11 +89,19 @@ fun MovieListScreen(
 }
 
 /**
- * The first page failed and nothing is shown yet: the whole list is replaced by the error screen.
- * A failed refresh while items are already visible keeps them on screen instead.
+ * Whether the list's first page failed, so the whole list is replaced by the error screen.
+ *
+ * Paging keeps the previous items on screen while a new load runs, so visible items don't mean
+ * the failed load had any: they may belong to an older search. The error screen shows when
+ * nothing is shown, or when what's shown was loaded for a different query ([loadedQuery]). A
+ * failed pull-to-refresh of the same query keeps its items.
  */
-internal fun isInitialLoadError(refresh: LoadState, itemCount: Int): Boolean =
-    refresh is LoadState.Error && itemCount == 0
+internal fun isInitialLoadError(
+    refresh: LoadState,
+    itemCount: Int,
+    searchQuery: String,
+    loadedQuery: String?
+): Boolean = refresh is LoadState.Error && (itemCount == 0 || loadedQuery != searchQuery)
 
 private fun handleEvents(event: MovieListEvent, onNavigate: (NavKey) -> Unit) {
     when(event) {

@@ -66,4 +66,18 @@ class HomeRowViewModelErrorTest {
         val state = vm.viewState.value
         assertEquals(movies, (state as HomeViewState.Content).upcomingMovies)
     }
+
+    @Test
+    fun upcomingViewModel_failAfterContent_keepsContent() {
+        val movies = listOf(Movie(id = 1))
+        var result: ResponseResult<List<Movie>> = ResponseResult.Success(movies)
+        val vm = UpcomingMoviesViewModel(FetchUpcomingMoviesUseCase { result })
+        vm.loadData()
+
+        // Coming back to the home offline reloads the row; what was already shown must stay.
+        result = fail
+        vm.loadData()
+
+        assertEquals(movies, (vm.viewState.value as HomeViewState.Content).upcomingMovies)
+    }
 }

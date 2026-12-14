@@ -6,6 +6,8 @@ import com.andura.home.domain.usecases.FetchUpcomingMoviesUseCase
 import com.andura.home.presentation.HomeViewAction
 import com.andura.home.presentation.HomeViewEvent
 import com.andura.home.presentation.HomeViewState
+import com.andura.home.presentation.failed
+import com.andura.home.presentation.reloading
 import com.andura.models.Movie
 import com.andura.navigation.keys.movie.FeatureName
 import com.andura.navigation.keys.movie.MovieNav
@@ -33,7 +35,7 @@ class UpcomingMoviesViewModel(
     val event: SharedFlow<HomeViewEvent> = _event.asSharedFlow()
 
     fun loadData() {
-        _viewState.value = HomeViewState.Loading
+        _viewState.value = _viewState.value.reloading()
         viewModelScope.launch {
             fetchUpcomingMoviesUseCase()
                 .onSuccess {
@@ -41,7 +43,7 @@ class UpcomingMoviesViewModel(
                         upcomingMovies = it.toImmutableList()
                     )
                 }.onError {
-                    _viewState.value = HomeViewState.Error
+                    _viewState.value = _viewState.value.failed()
                 }
         }
     }

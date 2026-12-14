@@ -15,3 +15,11 @@ sealed interface HomeViewState {
         val discoverMovies: ImmutableList<Movie> = emptyList<Movie>().toImmutableList()
     ): HomeViewState
 }
+
+/** State while a row reloads: keep movies already on screen, otherwise show the loading row. */
+internal fun HomeViewState.reloading(): HomeViewState =
+    if (this is HomeViewState.Content) this else HomeViewState.Loading
+
+/** State after a failed load: keep movies already on screen, otherwise the row has failed. */
+internal fun HomeViewState.failed(): HomeViewState =
+    if (this is HomeViewState.Content) this else HomeViewState.Error

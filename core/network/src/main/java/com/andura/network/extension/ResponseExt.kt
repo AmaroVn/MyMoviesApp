@@ -4,6 +4,7 @@ import com.andura.network.model.ResponseResult
 import org.json.JSONException
 import org.json.JSONObject
 import retrofit2.Response
+import java.io.IOException
 import java.net.HttpURLConnection.HTTP_FORBIDDEN
 import java.net.HttpURLConnection.HTTP_NOT_FOUND
 import java.net.HttpURLConnection.HTTP_UNAUTHORIZED
@@ -29,4 +30,18 @@ fun <T> Response<T>.getErrorFromResponse(): ResponseResult.Fail {
             ResponseResult.Fail(Exception("Parsing server error response failed", e))
         }
     } ?: ResponseResult.Fail(Exception("Server returned invalid error response."))
+}
+
+/**
+ * Runs a Retrofit [call] and maps it with [handleResponse]. A network failure (no connection,
+ * timeout, DNS) becomes [ResponseResult.Fail] instead of an exception, so callers only ever deal
+ * with [ResponseResult].
+ */
+suspend fun <P, R> safeApiCall(
+    call: suspend () -> Response<P>,
+    mapper: (P) -> R
+): ResponseResult<R> = try {
+    call().handleResponse(mapper)
+} catch (e: IOException) {
+    ResponseResult.Fail(e)
 }

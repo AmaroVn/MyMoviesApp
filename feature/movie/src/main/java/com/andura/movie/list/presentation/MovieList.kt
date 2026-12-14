@@ -12,8 +12,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
+import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
+import com.andura.designsystem.error.MovieErrorScreen
 import com.andura.designsystem.toolbar.MovieToolbar
 import com.andura.movie.list.presentation.viewmodel.MovieListViewModel
 import kotlinx.coroutines.flow.collectLatest
@@ -40,13 +42,19 @@ fun MovieListScreen(
 
     val movies: LazyPagingItems<MovieListItem> = movieListViewModel.filteredMovies.collectAsLazyPagingItems()
 
-    Scaffold(
+    val title = stringResource(featureTitleRes(featureName))
+
+    if (isInitialLoadError(movies.loadState.refresh, movies.itemCount)) {
+        MovieErrorScreen(
+            modifier = modifier,
+            toolbarTitle = title,
+            onBackClick = onBackClick,
+            onRetryClick = { movies.retry() }
+        )
+    } else Scaffold(
         modifier = modifier,
         topBar = {
-            MovieToolbar(
-                title = stringResource(featureTitleRes(featureName)),
-                onBackClick = onBackClick
-            )
+            MovieToolbar(title = title, onBackClick = onBackClick)
         },
         content = { padding ->
             Body(
@@ -70,6 +78,13 @@ fun MovieListScreen(
         movieListViewModel.loadData(featureName)
     }
 }
+
+/**
+ * The first page failed and nothing is shown yet: the whole list is replaced by the error screen.
+ * A failed refresh while items are already visible keeps them on screen instead.
+ */
+internal fun isInitialLoadError(refresh: LoadState, itemCount: Int): Boolean =
+    refresh is LoadState.Error && itemCount == 0
 
 private fun handleEvents(event: MovieListEvent, onNavigate: (NavKey) -> Unit) {
     when(event) {

@@ -28,6 +28,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -69,6 +71,9 @@ fun MovieErrorScreen(
         modifier = modifier
             .fillMaxSize()
             .background(MovieAppTheme.colors.surface)
+            // At the root (after background) so the message never scrolls under the navigation
+            // bar, even when there are no buttons.
+            .navigationBarsPadding()
     ) {
         MovieToolbar(title = toolbarTitle, onBackClick = onBackClick)
         ErrorMessage(
@@ -122,6 +127,7 @@ private fun ErrorMessage(
         }
         Text(
             text = title,
+            modifier = Modifier.semantics { heading() },
             style = typography.title01Style,
             color = colors.text,
             textAlign = TextAlign.Center
@@ -153,7 +159,6 @@ private fun ErrorButtons(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .navigationBarsPadding()
             .padding(dimens.spacing16),
         verticalArrangement = Arrangement.spacedBy(dimens.spacing8)
     ) {

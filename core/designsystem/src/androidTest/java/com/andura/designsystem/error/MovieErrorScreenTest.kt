@@ -1,7 +1,12 @@
 package com.andura.designsystem.error
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -9,6 +14,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.andura.designsystem.theme.MovieAppTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -137,5 +143,26 @@ class MovieErrorScreenTest {
 
         rule.onNodeWithText("Try again").assertIsDisplayed()
         rule.onNodeWithText("OK").assertIsDisplayed()
+    }
+
+    @Test
+    fun message_isVerticallyCentered() {
+        setScreen { MovieErrorScreen(icon = null, onRetryClick = {}) }
+
+        val root = rule.onRoot().getUnclippedBoundsInRoot()
+        val title = rule.onNodeWithText(defaultTitle).getUnclippedBoundsInRoot()
+        // Not pinned under the toolbar: the title sits well inside the middle third of the screen.
+        assertTrue(
+            "title top ${title.top} should be below a third of ${root.bottom}",
+            title.top > root.bottom / 3
+        )
+    }
+
+    @Test
+    fun title_isHeading() {
+        setScreen { MovieErrorScreen() }
+
+        rule.onNodeWithText(defaultTitle)
+            .assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
     }
 }

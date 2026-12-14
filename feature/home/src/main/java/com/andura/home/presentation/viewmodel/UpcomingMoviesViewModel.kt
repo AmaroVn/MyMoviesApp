@@ -41,7 +41,7 @@ class UpcomingMoviesViewModel(
                         upcomingMovies = it.toImmutableList()
                     )
                 }.onError {
-
+                    _viewState.value = HomeViewState.Error
                 }
         }
     }

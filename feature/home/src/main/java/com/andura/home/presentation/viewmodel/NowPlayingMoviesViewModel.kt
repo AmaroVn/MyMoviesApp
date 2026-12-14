@@ -40,7 +40,7 @@ class NowPlayingMoviesViewModel(
                         nowPlayingMovies = it.toImmutableList()
                     )
                 }.onError {
-
+                    _viewState.value = HomeViewState.Error
                 }
         }
     }

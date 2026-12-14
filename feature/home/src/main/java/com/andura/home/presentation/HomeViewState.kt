@@ -6,6 +6,8 @@ import kotlinx.collections.immutable.toImmutableList
 
 sealed interface HomeViewState {
     data object Loading: HomeViewState
+    /** The row failed to load; it is hidden on the home screen. */
+    data object Error: HomeViewState
     data class Content(
         val upcomingMovies: ImmutableList<Movie> = emptyList<Movie>().toImmutableList(),
         val bestMovies: ImmutableList<Movie> = emptyList<Movie>().toImmutableList(),

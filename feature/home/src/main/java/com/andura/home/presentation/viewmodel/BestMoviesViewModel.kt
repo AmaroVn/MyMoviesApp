@@ -36,7 +36,7 @@ class BestMoviesViewModel(
                         bestMovies = it.toImmutableList()
                     )
                 }.onError {
-
+                    _viewState.value = HomeViewState.Error
                 }
         }
     }
